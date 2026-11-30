@@ -51,8 +51,8 @@ body { font-family: var(--f-body); }
 .btn-tech:hover { background: var(--ink) !important; }
 
 footer { background: var(--ground) !important; border-top: 1px solid var(--hair); }
-footer .list-inline-item .fa-stack .fa-circle { color: #111824 !important; }
-footer .list-inline-item a .fa-stack-1x { color: var(--mute) !important; }
+footer .list-inline-item .social-badge { background: #111824 !important; }
+footer .list-inline-item .social-badge svg { fill: var(--mute); }
 footer .copyright { font-family: var(--f-mono); font-size: 12px; color: var(--mute) !important; }
 
 :focus-visible { outline: 2px solid var(--sapphire); outline-offset: 2px; }
