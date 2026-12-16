@@ -43,17 +43,17 @@
 	// ---- Shared resume wording ------------------------------------------------
 
 	var WHY_POINTS = [
-		'DEPLOYED: Deployed the full CISA Logging Made Easy (LME) stack in a live university SOC, where it was adopted as the operational standard. Set success criteria before deployment, automated repeatable security reporting in Python, and presented quantified findings to the CISO and SOC leadership.',
+		'DEPLOYED: Deployed a full logging and detection stack in a live university SOC, adopted as its operational standard. Set success criteria before deployment, automated repeatable security reporting in Python, and presented quantified findings to the CISO and SOC leadership.',
 		'PUBLISHED: Two peer-reviewed papers with Andrew Morin at Pre-ICIS/WISP 2025 and WOSOC 2025 (co-located with NDSS Symposium). Doctoral research on SOC goal incongruency and goal-metric mapping.',
 		'BUILDS AGENTIC AI SYSTEMS: Built SOC-Job-Task-Analyzer, an agentic LLM research pipeline with greater than 85 percent cross-model agreement across 49 SOC job descriptions and human-in-the-loop validation. Built and deployed Sensei, a multi-agent AI coaching app, in 22 hours as part of a 4-person team at Hacklahoma 2026.'
 	];
 
-	var SKILLS_SIEM = 'Security Operations and SIEM: CISA LME (full stack operational deployment); Elastic Stack ELK; Cribl Stream (Certified Admin L2, pipeline configuration); Wazuh HIDS/EDR; SentinelOne (hands-on); Varonis (hands-on); Splunk (workshop-level: investigation searches, SPL); MITRE ATT&CK; MITRE D3FEND; NIST CSF; CIS Controls.';
+	var SKILLS_SIEM = 'Security Operations and SIEM: Elastic Stack ELK; Cribl Stream (Certified Admin L2, pipeline configuration); Wazuh HIDS/EDR; SentinelOne (hands-on); Varonis (hands-on); Splunk (workshop-level: investigation searches, SPL); MITRE ATT&CK; MITRE D3FEND; NIST CSF; CIS Controls.';
 	var SKILLS_DETECTION = 'Detection and Incident Response: Detection engineering and alerting workflows; multi-source log integration, enrichment, and normalization; incident triage and containment; threat hunting; endpoint alert monitoring and investigation; security metrics design and SOC governance; OSINT methodology and breach analysis.';
 	var SKILLS_AI = 'AI Security and Agentic Systems: Multi-agent AI architecture (Claude API); local LLM deployment (Ollama, DeepSeek-R1, Llama); LangChain (workshop-level, NVIDIA DLI: LCEL chains, structured outputs, tool-using agents); MCP (Model Context Protocol); LLM-assisted semantic analysis with human-in-the-loop validation; agentic workflow analysis and failure mode characterization; AI feedback loop design; prompt engineering for security use cases; audit trail and state verification design for agentic actions.';
 	var SKILLS_ENGINEERING = 'Engineering and Automation: Python (log ingestion and security reporting automation); TypeScript, JavaScript, React, TanStack Start, Node.js; Cloudflare Workers; Docker; Git; SQL; AWS Cloud; Linux; Windows Server; TCP/IP.';
 
-	var EXP_SOC = "Security Operations Center Analyst / IT Security, The University of Tulsa (May 2025 - Aug 2025, full-time SOC internship). Delivered the full CISA LME stack in an operational SOC; the deployment was adopted as the SOC's operational standard. Wrote Python automation for multi-source log ingestion and configured Cribl Stream pipelines; built custom Elastic Stack dashboards for lateral movement and credential dumping detection; validated detection rules against MITRE ATT&CK and MITRE D3FEND; presented quantified findings to the CISO and SOC leadership; authored installation guides, field dictionaries, and operational runbooks.";
+	var EXP_SOC = "Security Operations Center Analyst / IT Security, The University of Tulsa (May 2025 - Aug 2025, full-time SOC internship). Deployed a full logging and detection stack in the operational SOC; it was adopted as the SOC's operational standard. Wrote Python automation for multi-source log ingestion and configured Cribl Stream pipelines; built custom Elastic Stack dashboards for lateral movement and credential dumping detection; validated detection rules against MITRE ATT&CK and MITRE D3FEND; presented quantified findings to the CISO and SOC leadership; authored installation guides, field dictionaries, and operational runbooks.";
 	var EXP_EXTERN = 'SOC Research Externship (Part-time), The University of Tulsa (Aug 2025 - Present). Investigate security events in a live university SOC and evaluate how well AI-augmented detection workflows support alert triage; track US-CERT and vendor advisories for situational awareness. Apply doctoral research on CISO-analyst strategic alignment in a live SOC environment.';
 	var EXP_GRA = 'Graduate Research Assistant and TU Cyber Fellow, The University of Tulsa (Aug 2023 - Present). Doctoral research on SOC goal incongruency, designing quantitative metrics that separate risk mitigated from activity volume. Dissertation adviser: Tyler Moore. Built SOC-Job-Task-Analyzer (greater than 85 percent cross-model agreement across 49 job descriptions). Published two peer-reviewed papers with Andrew Morin (Idaho National Labs) at Pre-ICIS/WISP 2025 and WOSOC/NDSS Symposium 2025; presented research at TU Research Day 2026.';
 	var EXP_HIT = 'Acting Department Chairperson and Lecturer, Harare Institute of Technology, Department of Computer Science (2012 - 2023), progressing from Teaching Assistant through Chairperson. Developed and delivered course materials for 18 subjects, including AI and Expert Systems, Neural Networks and Pattern Matching, Smartcard Cryptosystems, and Mobile Computing and Wireless Networks; supervised 2 MTech and 15 BTech research projects. As chair managing 10 faculty, launched 3 new degree programs (1 BTech, 2 MTech), digitized approximately 70 percent of departmental SOPs, and established an Industry Advisory Board of 8 experts.';
@@ -70,12 +70,12 @@
 			keys: [['who', 2], ['about', 1], ['background', 2], ['summary', 2], ['overview', 2], ['introduce', 2], ['profile', 2], ['candidate', 1]],
 			examples: ['who is wellington', 'tell me about wellington', 'give me a quick summary of his background', 'introduce him'],
 			say: [
-				'Wellington Gwavava is a SOC analyst and detection engineer completing a PhD in Cyber Studies at The University of Tulsa (expected May 2027). He deployed the full CISA Logging Made Easy (LME) stack in a live university SOC, where it was adopted as the operational standard, and he builds agentic AI systems for security work. His working pattern: build the system, observe what it actually does, optimize for desired outcomes.',
+				'Wellington Gwavava is a SOC analyst and detection engineer completing a PhD in Cyber Studies at The University of Tulsa (expected May 2027). He deployed a full logging and detection stack in a live university SOC, adopted as its operational standard, and he builds agentic AI systems for security work. His working pattern: build the system, observe what it actually does, optimize for desired outcomes.',
 				'In short: SOC operations, detection engineering and AI security research. He has hands-on SOC experience at The University of Tulsa, two peer-reviewed papers on SOC goal incongruency, and a habit of building tools, from a multi-model LLM research pipeline to a multi-agent app shipped in 22 hours at Hacklahoma 2026. Before Tulsa he spent 2012 - 2023 at Harare Institute of Technology, ending as Acting Department Chairperson.',
 				'His headline is SOC Analyst | Detection Engineer | AI Security Researcher | PhD Candidate, Cyber Studies. The through-line is measurement: he builds a system, observes what it actually does, and optimizes for the outcome the organization wants, whether that is a SIEM deployment, a research metric or an AI agent.'
 			],
 			next: ['What has he deployed?', 'Has he led a team?', 'What is his research about?'],
-			refs: ['resume_notes.approved_headline', 'resume_notes.approved_kicker', 'projects:CISA Logging Made Easy', 'education:Doctor of Philosophy'] },
+			refs: ['resume_notes.approved_headline', 'resume_notes.approved_kicker', 'education:Doctor of Philosophy'] },
 
 		{ id: 'location', kind: 'fact', title: 'Location', anchor: '#about', onResume: true,
 			keys: [['location', 4], ['located', 4], ['based', 3], ['live', 3], ['where', 1], ['city', 3], ['tulsa', 1], ['oklahoma', 2], ['area', 1]],
@@ -110,21 +110,21 @@
 			examples: ['what is his experience', 'walk me through his career', 'what jobs has he had', 'what is his work history'],
 			say: [
 				'Four roles stand out on his resume:\n- SOC Research Externship, The University of Tulsa (Aug 2025 - Present)\n- Security Operations Center Analyst / IT Security, The University of Tulsa (May 2025 - Aug 2025)\n- Graduate Research Assistant and TU Cyber Fellow, The University of Tulsa (Aug 2023 - Present)\n- Acting Department Chairperson and Lecturer, Harare Institute of Technology (2012 - 2023)',
-				'He is currently a SOC Research Extern and a Graduate Research Assistant and TU Cyber Fellow at The University of Tulsa. In summer 2025 he worked full time as a SOC Analyst there and delivered the CISA LME deployment the SOC adopted as its standard. Before that, 2012 - 2023, he was at Harare Institute of Technology, rising from Teaching Assistant to Acting Department Chairperson.'
+				'He is currently a SOC Research Extern and a Graduate Research Assistant and TU Cyber Fellow at The University of Tulsa. In summer 2025 he worked full time as a SOC Analyst there and deployed a full logging and detection stack that the SOC adopted as its operational standard. Before that, 2012 - 2023, he was at Harare Institute of Technology, rising from Teaching Assistant to Acting Department Chairperson.'
 			],
 			more: [EXP_EXTERN, EXP_SOC, EXP_GRA, EXP_HIT].join('\n\n'),
 			next: ['What did he do as a SOC analyst?', 'What did he do at Harare Institute of Technology?', 'How many years of experience does he have?'],
 			refs: ['experience:Graduate Research Assistant', 'experience:SOC Research Externship', 'experience:Security Operations Center Analyst', 'experience:Acting Chairperson'] },
 
-		{ id: 'soc-role', kind: 'fact', title: 'SOC Analyst and the CISA LME deployment', anchor: '#experience', onResume: true,
-			keys: [['soc analyst', 5], ['soc', 2], ['internship', 3], ['security operations', 4], ['lme', 5], ['cisa', 5], ['logging made easy', 5], ['deployed', 3], ['deploy', 2], ['operational', 2], ['university soc', 4], ['ciso', 2]],
-			examples: ['what did he do as a soc analyst', 'tell me about his soc work', 'what has he deployed', 'tell me about the cisa lme deployment', 'what is his background in security operations'],
+		{ id: 'soc-role', kind: 'fact', title: 'SOC Analyst and the logging deployment', anchor: '#experience', onResume: true,
+			keys: [['soc analyst', 5], ['soc', 2], ['internship', 3], ['security operations', 4], ['deployed', 3], ['deploy', 2], ['operational', 2], ['university soc', 4], ['ciso', 2]],
+			examples: ['what did he do as a soc analyst', 'tell me about his soc work', 'what has he deployed', 'tell me about the soc logging deployment', 'what is his background in security operations'],
 			say: [
 				EXP_SOC,
-				"His biggest operational result: as a full-time SOC Analyst at The University of Tulsa (May 2025 - Aug 2025) he delivered the full CISA LME stack, and the SOC adopted it as its operational standard. That meant Python automation for multi-source log ingestion, Cribl Stream pipelines for routing, enrichment and normalization across Windows and Linux endpoints, and Elastic Stack dashboards for lateral movement and credential dumping detection fed by Wazuh and Elastic Agent telemetry. He validated the detection rules against MITRE ATT&CK and MITRE D3FEND and presented quantified findings to the CISO and SOC leadership."
+				"His biggest operational result: as a full-time SOC Analyst at The University of Tulsa (May 2025 - Aug 2025) he deployed a full logging and detection stack, and the SOC adopted it as its operational standard. That meant Python automation for multi-source log ingestion, Cribl Stream pipelines for routing, enrichment and normalization across Windows and Linux endpoints, and Elastic Stack dashboards for lateral movement and credential dumping detection fed by Wazuh and Elastic Agent telemetry. He validated the detection rules against MITRE ATT&CK and MITRE D3FEND and presented quantified findings to the CISO and SOC leadership."
 			],
 			next: ['What SIEM tools has he used?', 'What is the SOC Research Externship?', 'Why is he a fit for detection engineering?'],
-			refs: ['experience:Security Operations Center Analyst', 'projects:CISA Logging Made Easy', 'skills.cybersecurity_direct:CISA Logging Made Easy'] },
+			refs: ['experience:Security Operations Center Analyst'] },
 
 		{ id: 'externship', kind: 'fact', title: 'SOC Research Externship', anchor: '#experience', onResume: true,
 			keys: [['externship', 5], ['extern', 5], ['current role', 4], ['currently', 2], ['right now', 3], ['now', 1], ['part time', 3], ['triage', 2]],
@@ -141,7 +141,7 @@
 			examples: ['what does he do at the university of tulsa', 'what is his role at tu', 'what is the tu cyber fellow role'],
 			say: [
 				[EXP_GRA, EXP_EXTERN].join('\n\n'),
-				'At The University of Tulsa he holds two current roles: Graduate Research Assistant and TU Cyber Fellow (since Aug 2023), doing doctoral research on SOC goal incongruency under Tyler Moore, and SOC Research Extern (since Aug 2025) in the live university SOC. In summer 2025 he was a full-time SOC Analyst there and delivered the CISA LME deployment.'
+				'At The University of Tulsa he holds two current roles: Graduate Research Assistant and TU Cyber Fellow (since Aug 2023), doing doctoral research on SOC goal incongruency under Tyler Moore, and SOC Research Extern (since Aug 2025) in the live university SOC. In summer 2025 he was a full-time SOC Analyst there and deployed its full logging and detection stack.'
 			],
 			next: ['What is his research about?', 'What did he do as a SOC analyst?'],
 			refs: ['experience:Graduate Research Assistant', 'experience:SOC Research Externship', 'experience:Security Operations Center Analyst'] },
@@ -193,7 +193,7 @@
 			examples: ['what are his skills in detection engineering', 'does he write detection rules', 'what detection work has he done'],
 			say: [
 				'Detection engineering and alerting workflows are the core of his SOC work. As SOC Analyst (May 2025 - Aug 2025) he built Elastic Stack dashboards for lateral movement and credential dumping detection, fed by Wazuh HIDS/EDR and Elastic Agent telemetry, and validated the rules against MITRE ATT&CK and MITRE D3FEND. Around that sit log enrichment with Cribl Stream, threat hunting and incident triage.',
-				'Detection engineering is the core of his SOC work. During the CISA LME deployment he built Elastic Stack dashboards for lateral movement and credential dumping detection, fed by Wazuh HIDS/EDR and Elastic Agent telemetry, configured alerting workflows, and validated the detection rules against MITRE ATT&CK and MITRE D3FEND. Upstream, he handles multi-source log integration, enrichment and normalization with Cribl Stream; around it, threat hunting and incident triage.'
+				'Detection engineering is the core of his SOC work. In that internship he built Elastic Stack dashboards for lateral movement and credential dumping detection, fed by Wazuh HIDS/EDR and Elastic Agent telemetry, configured alerting workflows, and validated the detection rules against MITRE ATT&CK and MITRE D3FEND. Upstream, he handles multi-source log integration, enrichment and normalization with Cribl Stream; around it, threat hunting and incident triage.'
 			],
 			more: [SKILLS_DETECTION, SKILLS_SIEM].join('\n\n'),
 			next: ['What SIEM tools has he used?', 'Does he do threat hunting?', 'Which frameworks does he use?'],
@@ -203,8 +203,8 @@
 			keys: [['siem', 5], ['elastic', 4], ['elk', 4], ['kibana', 4], ['cribl', 5], ['wazuh', 5], ['elastic agent', 4], ['sentinelone', 5], ['varonis', 5], ['defender', 4], ['edr', 4], ['xdr', 4], ['tool', 2], ['stack', 2], ['log', 2], ['pipeline', 2]],
 			examples: ['what siem tools has he used', 'does he know elastic', 'what security tools does he use', 'experience with wazuh'],
 			say: [
-				'His core stack is the CISA LME deployment he delivered: Elastic Stack (ELK), Cribl Stream pipelines (Cribl Certified Admin, Level 2) and Wazuh HIDS/EDR. He has also worked hands-on with SentinelOne and Varonis, and maps his work to MITRE ATT&CK, MITRE D3FEND, NIST CSF and CIS Controls. Splunk is workshop-level.',
-				'His hands-on stack: Elastic Stack (ELK) with Cribl Stream pipelines (he is a Cribl Certified Admin, Level 2), Wazuh HIDS/EDR and Elastic Agent for endpoint telemetry, all inside the CISA LME deployment he delivered. He has also worked hands-on with SentinelOne and Varonis, and ran Microsoft 365 Defender as a parallel test system alongside the production Wazuh/LME deployment. Splunk is workshop-level.'
+				'His core stack from his SOC work: Elastic Stack (ELK), Cribl Stream pipelines (Cribl Certified Admin, Level 2) and Wazuh HIDS/EDR. He has also worked hands-on with SentinelOne and Varonis, and maps his work to MITRE ATT&CK, MITRE D3FEND, NIST CSF and CIS Controls. Splunk is workshop-level.',
+				'His hands-on stack: Elastic Stack (ELK) with Cribl Stream pipelines (he is a Cribl Certified Admin, Level 2), Wazuh HIDS/EDR and Elastic Agent for endpoint telemetry, all from his SOC internship. He has also worked hands-on with SentinelOne and Varonis, and ran Microsoft 365 Defender as a parallel test system alongside the production Wazuh deployment. Splunk is workshop-level.'
 			],
 			more: SKILLS_SIEM,
 			next: ['Why is he a fit for detection engineering?', 'Does he know Splunk?', 'Does he have Microsoft Sentinel experience?'],
@@ -224,7 +224,7 @@
 			keys: [['mitre', 5], ['attack', 3], ['d3fend', 5], ['nist', 4], ['csf', 4], ['cis control', 5], ['framework', 4]],
 			examples: ['which frameworks does he use', 'does he know mitre att&ck', 'experience with nist csf'],
 			say: [
-				'He works with MITRE ATT&CK and MITRE D3FEND (he validated detection rules against both during the CISA LME deployment), plus the NIST Cybersecurity Framework and CIS Controls.',
+				'He works with MITRE ATT&CK and MITRE D3FEND (he validated detection rules against both during his SOC internship), plus the NIST Cybersecurity Framework and CIS Controls.',
 				'MITRE ATT&CK and D3FEND for detection coverage, NIST CSF and CIS Controls for the program view. His research adds a goal-metric mapping framework for measuring strategy coherence in SOCs.'
 			],
 			next: ['What are his skills in detection engineering?', 'Does he have compliance experience?'],
@@ -234,7 +234,7 @@
 			keys: [['wireshark', 5], ['tcpdump', 5], ['nmap', 5], ['shodan', 5], ['packet', 4], ['network', 3], ['networking', 3], ['tcp', 3], ['pcap', 4], ['traffic', 3], ['scanning', 2]],
 			examples: ['does he know wireshark', 'what network tools does he use', 'networking experience'],
 			say: [
-				'For network work: Wireshark and tcpdump for traffic and packet analysis (tcpdump on Linux endpoints during the LME deployment), Nmap for scanning, and Shodan for external exposure analysis in DigiVault. His networking fundamentals (TCP/IP) go back to teaching Mobile Computing and Wireless Networks at Harare Institute of Technology.',
+				'For network work: Wireshark and tcpdump for traffic and packet analysis (tcpdump on Linux endpoints during his SOC internship), Nmap for scanning, and Shodan for external exposure analysis in DigiVault. His networking fundamentals (TCP/IP) go back to teaching Mobile Computing and Wireless Networks at Harare Institute of Technology.',
 				'He uses Wireshark and tcpdump for packet capture and analysis, Nmap for scanning, and Shodan for OSINT exposure analysis. TCP/IP and network administration are long-standing skills from his earlier IT and teaching roles.'
 			],
 			next: ['Tell me about DigiVault', 'Does he do penetration testing?'],
@@ -244,8 +244,8 @@
 			keys: [['linux', 5], ['ubuntu', 4], ['windows', 4], ['windows server', 5], ['sysadmin', 4], ['system administration', 5], ['server', 3], ['operating system', 4]],
 			examples: ['does he know linux', 'windows server experience', 'system administration skills'],
 			say: [
-				'He works across Linux and Windows. During the CISA LME deployment he set up consistent log ingestion from Windows and Linux endpoints via Elastic Agent and used PowerShell for Windows endpoint operations. His earlier career includes server administration (monitoring, backup and recovery, firewall scripting) and Windows Server.',
-				'Linux and Windows Server are both on his resume. In practice: Windows and Linux endpoint log ingestion for the LME stack, PowerShell on Windows endpoints, and server administration from his first IT roles.'
+				'He works across Linux and Windows. During his SOC internship he set up consistent log ingestion from Windows and Linux endpoints via Elastic Agent and used PowerShell for Windows endpoint operations. His earlier career includes server administration (monitoring, backup and recovery, firewall scripting) and Windows Server.',
+				'Linux and Windows Server are both on his resume. In practice: Windows and Linux endpoint log ingestion in the SOC, PowerShell on Windows endpoints, and server administration from his first IT roles.'
 			],
 			next: ['Does he know Red Hat Enterprise Linux?', 'What programming languages does he know?'],
 			refs: ['skills.technical:Linux', 'skills.technical:Windows Server', 'skills.technical:Windows Endpoint Log Ingestion', 'skills.technical:Linux Endpoint Log Ingestion', 'skills.technical:Server Administration', 'skills.technical:PowerShell'] },
@@ -288,11 +288,11 @@
 			keys: [['project', 4], ['portfolio', 4], ['hackathon', 3], ['built', 3], ['build', 2], ['side project', 4], ['repo', 2], ['made', 1]],
 			examples: ['what projects has he built', 'what ai projects has he built', 'show me his portfolio', 'list his projects'],
 			say: [
-				'His main projects:\n- CISA LME operational SOC deployment (adopted as the SOC standard)\n- SOC-Job-Task-Analyzer: agentic LLM pipeline, greater than 85 percent cross-model agreement on 49 job descriptions\n- Shadowfenced: local AI egress guard that blocks secrets and personal data before they reach AI tools and coding agents (designed and directed; Meta Global AI Developer Hackathon, Indie track, 2026)\n- Context Forge: role-bounded fleet security agent whose two independent gates stop device updates from escalating privileges (designed and directed; IBM TechXchange 2026 Dev Day Hackathon)\n- Sensei: multi-agent AI coaching app, built in 22 hours at Hacklahoma 2026\n- DigiVault: automated OSINT and breach analysis (Hurricane Hackathon 2026)\n- SOC Strategic Alignment Simulator and GCM Explorer (PhD research)',
-				'The AI-heavy ones are SOC-Job-Task-Analyzer (an agentic LLM research pipeline), Shadowfenced (a local AI egress guard he designed and directed at the Meta Global AI Developer Hackathon in 2026), Context Forge (a role-bounded fleet security agent he designed and directed at the IBM TechXchange 2026 Dev Day Hackathon), Sensei (a two-agent Claude API app shipped in 22 hours) and DigiVault (OSINT exposure scoring with Claude-powered recommendations). On the operations side, the CISA LME deployment; on the research side, the SOC Strategic Alignment Simulator.'
+				'His main projects:\n- SOC-Job-Task-Analyzer: agentic LLM pipeline, greater than 85 percent cross-model agreement on 49 job descriptions\n- Shadowfenced: local AI egress guard that blocks secrets and personal data before they reach AI tools and coding agents (designed and directed; Meta Global AI Developer Hackathon, Indie track, 2026)\n- Context Forge: role-bounded fleet security agent whose two independent gates stop device updates from escalating privileges (designed and directed; IBM TechXchange 2026 Dev Day Hackathon)\n- Sensei: multi-agent AI coaching app, built in 22 hours at Hacklahoma 2026\n- DigiVault: automated OSINT and breach analysis (Hurricane Hackathon 2026)\n- SOC Strategic Alignment Simulator and GCM Explorer (PhD research)',
+				'The AI-heavy ones are SOC-Job-Task-Analyzer (an agentic LLM research pipeline), Shadowfenced (a local AI egress guard he designed and directed at the Meta Global AI Developer Hackathon in 2026), Context Forge (a role-bounded fleet security agent he designed and directed at the IBM TechXchange 2026 Dev Day Hackathon), Sensei (a two-agent Claude API app shipped in 22 hours) and DigiVault (OSINT exposure scoring with Claude-powered recommendations). On the research side, the SOC Strategic Alignment Simulator.'
 			],
 			next: ['Tell me about Shadowfenced', 'Tell me about Context Forge', 'Tell me about Sensei'],
-			refs: ['projects:CISA Logging Made Easy', 'projects:SOC-Job-Task-Analyzer', 'projects:Shadowfenced: Local AI Egress Guard', 'projects:Context Forge: Role-Bounded Fleet Security Agent', 'projects:Sensei', 'projects:DigiVault', 'projects:SOC Strategic Alignment Simulator'] },
+			refs: ['projects:SOC-Job-Task-Analyzer', 'projects:Shadowfenced: Local AI Egress Guard', 'projects:Context Forge: Role-Bounded Fleet Security Agent', 'projects:Sensei', 'projects:DigiVault', 'projects:SOC Strategic Alignment Simulator'] },
 
 		// Final wording agreed by Will 2026-11-11 (round 2: "designed and directed", local AI egress guard).
 		// Register ref points at the v2_25 entry name (canonical 2026-11-11; unchanged in v2_26).
@@ -405,8 +405,8 @@
 			keys: [['communic', 6], ['present', 4], ['public speaking', 5], ['speaking', 3], ['writing', 3], ['written', 3], ['explain', 3], ['documentation', 3], ['stakeholder', 4], ['executive', 3], ['ciso', 2]],
 			examples: ['is he a good communicator', 'can he present to executives', 'how are his communication skills', 'does he write documentation'],
 			say: [
-				'The resume shows it in practice: he presented quantified SOC findings to the CISO and SOC leadership, wrote the installation guides, field dictionaries and operational runbooks for the LME deployment, presented his research at TU Research Day 2026, and taught 18 subjects as a lecturer.',
-				'He is used to explaining technical work to different audiences: CISO and SOC leadership (quantified LME findings), researchers (two peer-reviewed papers and TU Research Day 2026), students (18 subjects taught at Harare Institute of Technology) and operators (the runbooks and field dictionaries he authored).'
+				'The resume shows it in practice: he presented quantified SOC findings to the CISO and SOC leadership, wrote the installation guides, field dictionaries and operational runbooks for the SOC deployment, presented his research at TU Research Day 2026, and taught 18 subjects as a lecturer.',
+				'He is used to explaining technical work to different audiences: CISO and SOC leadership (quantified findings), researchers (two peer-reviewed papers and TU Research Day 2026), students (18 subjects taught at Harare Institute of Technology) and operators (the runbooks and field dictionaries he authored).'
 			],
 			next: ['Is he a team player?', 'Has he led a team?'],
 			refs: ['experience:Security Operations Center Analyst', 'skills.academic_teaching:Lecture Delivery', 'achievements_extracurricular:Research Day 2026'] },
@@ -473,18 +473,18 @@
 			examples: ['why should we hire wellington', 'why is he a good fit', 'what makes him stand out', 'what are his strengths'],
 			say: [
 				'Here is what the resume shows:\n\n' + WHY_POINTS.join('\n\n'),
-				'Three things, all from the resume: he deploys real SOC infrastructure (the full CISA LME stack, adopted as the SOC\'s operational standard), he builds agentic AI for security work (SOC-Job-Task-Analyzer, Sensei), and he researches why SOCs miss their goals, with two peer-reviewed papers on it.'
+				'Three things, all from the resume: he deploys real SOC infrastructure (a full logging and detection stack, adopted as the SOC\'s operational standard), he builds agentic AI for security work (SOC-Job-Task-Analyzer, Sensei), and he researches why SOCs miss their goals, with two peer-reviewed papers on it.'
 			],
 			next: ['Why is he a fit for detection engineering?', 'Has he led a team?', 'What AI projects has he built?'],
-			refs: ['projects:CISA Logging Made Easy', 'publications', 'projects:SOC-Job-Task-Analyzer', 'projects:Sensei'] },
+			refs: ['experience:Security Operations Center Analyst', 'publications', 'projects:SOC-Job-Task-Analyzer', 'projects:Sensei'] },
 
 		// -- Skill gaps (honest roadmap answers) ---------------------------------------------------
 		{ id: 'gap-sentinel', kind: 'gap', title: 'Microsoft Sentinel', anchor: '#skills', onResume: false,
 			keys: [['microsoft sentinel', 7], ['sentinel', 5], ['sc 200', 6], ['sc200', 6], ['kql', 5], ['azure sentinel', 7]],
 			examples: ['does he have microsoft sentinel experience', 'does he know kql', 'has he used sentinel'],
 			say: [
-				'Not hands-on with Microsoft Sentinel yet; it is on his learning roadmap (the SC-200 path on Microsoft Learn). The closest experience: he deployed and ran a full SIEM stack (CISA LME on Elastic with Cribl Stream pipelines), and ran Microsoft 365 Defender as a parallel test system alongside the production Wazuh/LME deployment.',
-				'Microsoft Sentinel is a roadmap item rather than claimed experience. What transfers: production SIEM work on Elastic Stack with Cribl Stream, detection rules validated against MITRE ATT&CK, and Microsoft 365 Defender run in parallel with the LME deployment.'
+				'Not hands-on with Microsoft Sentinel yet; it is on his learning roadmap (the SC-200 path on Microsoft Learn). The closest experience: he deployed and ran a full SIEM stack (Elastic with Cribl Stream pipelines), and ran Microsoft 365 Defender as a parallel test system alongside the production Wazuh deployment.',
+				'Microsoft Sentinel is a roadmap item rather than claimed experience. What transfers: production SIEM work on Elastic Stack with Cribl Stream, detection rules validated against MITRE ATT&CK, and Microsoft 365 Defender run in parallel with that SIEM.'
 			],
 			next: ['What SIEM tools has he used?', 'Does he know SOAR?'],
 			refs: ['skill_gaps:Microsoft Sentinel', 'skills.cybersecurity_direct:Microsoft 365 Defender'] },
@@ -494,7 +494,7 @@
 			examples: ['does he know soar', 'has he built playbooks', 'security orchestration experience'],
 			say: [
 				'SOAR platforms are on his roadmap (Sentinel playbooks through SC-200, Tines Community Edition) rather than claimed experience. Adjacent: security process automation in Python, and Cribl Stream pipelines that route, enrich and normalize logs automatically.',
-				'He has not run a named SOAR platform yet; it is a planned next step. What he has done is the automation underneath: Python for log ingestion and repeatable security reporting, and Cribl pipeline orchestration in the LME deployment.'
+				'He has not run a named SOAR platform yet; it is a planned next step. What he has done is the automation underneath: Python for log ingestion and repeatable security reporting, and Cribl pipeline orchestration in his SOC internship.'
 			],
 			next: ['What programming languages does he know?', 'Does he have Microsoft Sentinel experience?'],
 			refs: ['skill_gaps:SOAR', 'skills.cybersecurity_direct:Security Automation'] },
@@ -504,7 +504,7 @@
 			examples: ['does he know splunk', 'splunk experience', 'can he write spl'],
 			say: [
 				'Splunk is workshop-level for him: he completed the hands-on Investigating with Splunk workshop (investigation searches, SPL). He does not claim operational Splunk experience; his production SIEM work is on Elastic Stack with Cribl Stream and Wazuh, which transfers directly.',
-				'Workshop-level only (Investigating with Splunk: investigation searches and SPL). His operational SIEM experience is Elastic-based, from the CISA LME deployment.'
+				'Workshop-level only (Investigating with Splunk: investigation searches and SPL). His operational SIEM experience is Elastic-based, from his SOC internship.'
 			],
 			next: ['What SIEM tools has he used?', 'Why is he a fit for detection engineering?'],
 			refs: ['resume_notes.do_not_claim:Splunk (operational)', 'skills.cybersecurity_direct:Splunk (Investigating with Splunk Workshop)'] },
@@ -514,7 +514,7 @@
 			examples: ['does he know crowdstrike', 'crowdstrike falcon experience'],
 			say: [
 				'He does not claim CrowdStrike experience. His hands-on EDR work is with SentinelOne, Wazuh HIDS/EDR and Elastic Agent, plus Microsoft 365 Defender run as a parallel test system.',
-				'No CrowdStrike on his record. For EDR he has used SentinelOne hands-on, along with Wazuh and Elastic Agent in the LME deployment.'
+				'No CrowdStrike on his record. For EDR he has used SentinelOne hands-on, along with Wazuh and Elastic Agent in his SOC internship.'
 			],
 			next: ['What SIEM tools has he used?', 'Does he do threat hunting?'],
 			refs: ['resume_notes.do_not_claim:CrowdStrike', 'skills.cybersecurity_direct:SentinelOne'] },
@@ -613,7 +613,7 @@
 			keys: [['terraform', 7], ['cloudformation', 7], ['ansible', 7], ['infrastructure as code', 7], ['iac', 6], ['policy as code', 7], ['configuration management', 6]],
 			examples: ['does he know terraform', 'does he know infrastructure as code', 'ansible experience'],
 			say: [
-				'Terraform and Ansible are roadmap items rather than claimed experience. Adjacent: he deployed and managed the full LME stack with consistent log ingestion across Windows and Linux endpoints, and he automates with Python and PowerShell.',
+				'Terraform and Ansible are roadmap items rather than claimed experience. Adjacent: he deployed and managed a SIEM stack with consistent log ingestion across Windows and Linux endpoints, and he automates with Python and PowerShell.',
 				'Not with named IaC tools yet; Terraform and Ansible are planned. His automation today is Python and PowerShell, applied to a multi-endpoint SIEM deployment.'
 			],
 			next: ['Does he know Kubernetes?', 'What cloud experience does he have?'],
@@ -633,8 +633,8 @@
 			keys: [['rhel', 7], ['red hat', 7], ['rhcsa', 7], ['centos', 5]],
 			examples: ['does he know red hat enterprise linux', 'rhel experience'],
 			say: [
-				'Red Hat Enterprise Linux specifically is a roadmap item (Red Hat Developer subscription, RHCSA later). He works with Linux and Ubuntu generally, including Linux endpoint log ingestion for the LME deployment.',
-				'Not RHEL by name. His Linux experience is general Linux and Ubuntu administration plus Linux endpoint telemetry for the LME stack; RHEL and RHCSA are planned.'
+				'Red Hat Enterprise Linux specifically is a roadmap item (Red Hat Developer subscription, RHCSA later). He works with Linux and Ubuntu generally, including Linux endpoint log ingestion in his SOC internship.',
+				'Not RHEL by name. His Linux experience is general Linux and Ubuntu administration plus Linux endpoint telemetry in his SOC internship; RHEL and RHCSA are planned.'
 			],
 			next: ['Does he know Linux?'],
 			refs: ['skill_gaps:Linux/RHEL', 'skills.technical:Linux'] },

@@ -32,19 +32,19 @@ const ask = (q, s = fresh()) => assistant.answer(q, s);
 const supported = [
 	{ q: 'Has Wellington led a team?', topic: 'leadership', expect: ['Acting Department Chairperson', '10 faculty', '3 new degree programs'] },
 	{ q: 'Leadership experience', topic: 'leadership', expect: ['two years (Jul 2021 - Jul 2023)', '10 faculty', 'Industry Advisory Board of 8 experts', 'Secretary, ISC2 Tulsa Metro Chapter'] },
-	{ q: 'Why is Wellington a fit for a detection engineering role?', topic: 'why', expect: ['CISA Logging Made Easy', 'adopted as the operational standard', 'MITRE ATT&CK', 'MITRE D3FEND', 'lateral movement and credential dumping'] },
+	{ q: 'Why is Wellington a fit for a detection engineering role?', topic: 'why', expect: ['full logging and detection stack', 'adopted as its operational standard', 'MITRE ATT&CK', 'MITRE D3FEND', 'lateral movement and credential dumping'] },
 	{ q: "What are Wellington's skills in detection engineering?", topic: 'detection', expect: ['Detection engineering and alerting workflows', 'threat hunting', 'MITRE D3FEND', 'Wazuh'] },
 	{ q: 'What did Wellington do at Harare Institute of Technology?', topic: 'hit', expect: ['Harare Institute of Technology', '18 subjects', '10 faculty', '2 MTech and 15 BTech'] },
 	// Replit 2026-10-30 over-refusals (07 Step 2b) and the Handshake check prompt
 	{ q: 'Has Wellington led a team? Give one example.', topic: 'leadership', expect: ['Acting Department Chairperson', '10 faculty'] },
-	{ q: 'Why is Wellington a fit for a detection engineering role?', topic: 'why', expect: ['CISA'] },
+	{ q: 'Why is Wellington a fit for a detection engineering role?', topic: 'why', expect: ['logging and detection'] },
 	// Paraphrase, synonyms, typos
 	{ q: 'Has he managed people?', topic: 'leadership', expect: ['10 faculty'] },
 	{ q: 'Did he supervise staff?', topic: 'leadership', expect: ['10 faculty'] },
 	{ q: 'leadrship experience', topic: 'leadership', expect: ['10 faculty'] },
 	{ q: 'What are his skills in detecion engineering?', topic: 'detection', expect: ['MITRE D3FEND'] },
 	{ q: 'expereince with wazuh', topic: 'siem', expect: ['Wazuh'] },
-	{ q: 'what has he deployd', topic: 'soc-role', expect: ['CISA LME'] },
+	{ q: 'what has he deployd', topic: 'soc-role', expect: ['logging and detection'] },
 	{ q: 'Tell me about his SOC work', topic: 'soc-role', expect: ["SOC's operational standard"] },
 	{ q: 'What tools has he used for threat hunting?', topic: 'hunting', expect: ['Threat hunting', 'Wazuh'] },
 	{ q: 'Can he code in python?', topic: 'programming', expect: ['Python'] },
