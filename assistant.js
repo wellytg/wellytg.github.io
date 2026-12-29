@@ -45,7 +45,7 @@
 	var WHY_POINTS = [
 		'DEPLOYED: Deployed a full logging and detection stack in a live university SOC, adopted as its operational standard. Set success criteria before deployment, automated repeatable security reporting in Python, and presented quantified findings to the CISO and SOC leadership.',
 		'PUBLISHED: Two peer-reviewed papers with Andrew Morin at Pre-ICIS/WISP 2025 and WOSOC 2025 (co-located with NDSS Symposium). Doctoral research on SOC goal incongruency and goal-metric mapping.',
-		'BUILDS AGENTIC AI SYSTEMS: Built SOC-Job-Task-Analyzer, an agentic LLM research pipeline with greater than 85 percent cross-model agreement across 49 SOC job descriptions and human-in-the-loop validation. Built and deployed Sensei, a multi-agent AI coaching app, in 22 hours as part of a 4-person team at Hacklahoma 2026.'
+		'BUILDS AGENTIC AI SYSTEMS: Built SOC-Job-Task-Analyzer, an agentic LLM research pipeline with greater than 85 percent cross-model agreement across 49 SOC job descriptions and human-in-the-loop validation. Built and deployed Sensei, a multi-agent AI coaching app, in 24 hours as part of a 4-person team at Hacklahoma 2026.'
 	];
 
 	var SKILLS_SIEM = 'Security Operations and SIEM: Elastic Stack ELK; Cribl Stream (Certified Admin L2, pipeline configuration); Wazuh HIDS/EDR; SentinelOne (hands-on); Varonis (hands-on); Splunk (workshop-level: investigation searches, SPL); MITRE ATT&CK; MITRE D3FEND; NIST CSF; CIS Controls.';
@@ -71,7 +71,7 @@
 			examples: ['who is wellington', 'tell me about wellington', 'give me a quick summary of his background', 'introduce him'],
 			say: [
 				'Wellington Gwavava is a SOC analyst and detection engineer completing a PhD in Cyber Studies at The University of Tulsa (expected May 2027). He deployed a full logging and detection stack in a live university SOC, adopted as its operational standard, and he builds agentic AI systems for security work. His working pattern: build the system, observe what it actually does, optimize for desired outcomes.',
-				'In short: SOC operations, detection engineering and AI security research. He has hands-on SOC experience at The University of Tulsa, two peer-reviewed papers on SOC goal incongruency, and a habit of building tools, from a multi-model LLM research pipeline to a multi-agent app shipped in 22 hours at Hacklahoma 2026. Before Tulsa he spent 2012 - 2023 at Harare Institute of Technology, ending as Acting Department Chairperson.',
+				'In short: SOC operations, detection engineering and AI security research. He has hands-on SOC experience at The University of Tulsa, two peer-reviewed papers on SOC goal incongruency, and a habit of building tools, from a multi-model LLM research pipeline to a multi-agent app shipped in 24 hours at Hacklahoma 2026. Before Tulsa he spent 2012 - 2023 at Harare Institute of Technology, ending as Acting Department Chairperson.',
 				'His headline is SOC Analyst | Detection Engineer | AI Security Researcher | PhD Candidate, Cyber Studies. The through-line is measurement: he builds a system, observes what it actually does, and optimizes for the outcome the organization wants, whether that is a SIEM deployment, a research metric or an AI agent.'
 			],
 			next: ['What has he deployed?', 'Has he led a team?', 'What is his research about?'],
@@ -256,7 +256,7 @@
 			examples: ['what ai skills does he have', 'does he work with llms', 'what agentic ai experience does he have', 'does he know mcp'],
 			say: [
 				'He builds agentic AI and studies how it fails. On the building side: multi-agent apps on the Claude API, MCP, local models through Ollama (DeepSeek-R1, Llama) and LangChain at workshop level (NVIDIA DLI). On the security side: failure-mode analysis of agentic workflows, prompt engineering for security use cases, and audit trail and state verification design for agentic actions.',
-				'He builds agentic AI for security work. Highlights: SOC-Job-Task-Analyzer, an agentic LLM pipeline with greater than 85 percent cross-model agreement across 49 SOC job descriptions; Sensei, a two-agent Claude API app (Coach and Reflection agents with tool-use loops) built in 22 hours at Hacklahoma 2026; local LLM deployment with Ollama, DeepSeek-R1 and Llama; MCP; and LangChain chains and tool-using agents from NVIDIA DLI training (Sep 2026).',
+				'He builds agentic AI for security work. Highlights: SOC-Job-Task-Analyzer, an agentic LLM pipeline with greater than 85 percent cross-model agreement across 49 SOC job descriptions; Sensei, a two-agent Claude API app (Coach and Reflection agents with tool-use loops) built in 24 hours at Hacklahoma 2026; local LLM deployment with Ollama, DeepSeek-R1 and Llama; MCP; and LangChain chains and tool-using agents from NVIDIA DLI training (Sep 2026).',
 				'On the AI security side he focuses on how agents fail: agentic workflow analysis and failure-mode characterization, AI feedback loop design, and audit trail and state verification design for agentic actions. On the building side: the Claude API, MCP, LangChain and local models through Ollama.'
 			],
 			more: SKILLS_AI,
@@ -288,8 +288,8 @@
 			keys: [['project', 4], ['portfolio', 4], ['hackathon', 3], ['built', 3], ['build', 2], ['side project', 4], ['repo', 2], ['made', 1]],
 			examples: ['what projects has he built', 'what ai projects has he built', 'show me his portfolio', 'list his projects'],
 			say: [
-				'His main projects:\n- SOC-Job-Task-Analyzer: agentic LLM pipeline, greater than 85 percent cross-model agreement on 49 job descriptions\n- Shadowfenced: local AI egress guard that blocks secrets and personal data before they reach AI tools and coding agents (designed and directed; Meta Global AI Developer Hackathon, Indie track, 2026)\n- Context Forge: role-bounded fleet security agent whose two independent gates stop device updates from escalating privileges (designed and directed; IBM TechXchange 2026 Dev Day Hackathon)\n- Sensei: multi-agent AI coaching app, built in 22 hours at Hacklahoma 2026\n- DigiVault: automated OSINT and breach analysis (Hurricane Hackathon 2026)\n- SOC Strategic Alignment Simulator and GCM Explorer (PhD research)',
-				'The AI-heavy ones are SOC-Job-Task-Analyzer (an agentic LLM research pipeline), Shadowfenced (a local AI egress guard he designed and directed at the Meta Global AI Developer Hackathon in 2026), Context Forge (a role-bounded fleet security agent he designed and directed at the IBM TechXchange 2026 Dev Day Hackathon), Sensei (a two-agent Claude API app shipped in 22 hours) and DigiVault (OSINT exposure scoring with Claude-powered recommendations). On the research side, the SOC Strategic Alignment Simulator.'
+				'His main projects:\n- SOC-Job-Task-Analyzer: agentic LLM pipeline, greater than 85 percent cross-model agreement on 49 job descriptions\n- Shadowfenced: local AI egress guard that blocks secrets and personal data before they reach AI tools and coding agents (designed and directed; Meta Global AI Developer Hackathon, Indie track, 2026)\n- Context Forge: role-bounded fleet security agent whose two independent gates stop device updates from escalating privileges (designed and directed; IBM TechXchange 2026 Dev Day Hackathon)\n- Sensei: multi-agent AI coaching app, built in 24 hours at Hacklahoma 2026\n- DigiVault: automated OSINT and breach analysis (Hurricane Hackathon 2026)\n- SOC Strategic Alignment Simulator and GCM Explorer (PhD research)',
+				'The AI-heavy ones are SOC-Job-Task-Analyzer (an agentic LLM research pipeline), Shadowfenced (a local AI egress guard he designed and directed at the Meta Global AI Developer Hackathon in 2026), Context Forge (a role-bounded fleet security agent he designed and directed at the IBM TechXchange 2026 Dev Day Hackathon), Sensei (a two-agent Claude API app shipped in 24 hours) and DigiVault (OSINT exposure scoring with Claude-powered recommendations). On the research side, the SOC Strategic Alignment Simulator.'
 			],
 			next: ['Tell me about Shadowfenced', 'Tell me about Context Forge', 'Tell me about Sensei'],
 			refs: ['projects:SOC-Job-Task-Analyzer', 'projects:Shadowfenced: Local AI Egress Guard', 'projects:Context Forge: Role-Bounded Fleet Security Agent', 'projects:Sensei', 'projects:DigiVault', 'projects:SOC Strategic Alignment Simulator'] },
@@ -322,8 +322,8 @@
 			keys: [['sensei', 6], ['hacklahoma', 6], ['multi agent', 4], ['coaching', 3], ['hackathon', 2]],
 			examples: ['tell me about sensei', 'what did he build at hacklahoma', 'what is his multi agent project'],
 			say: [
-				'Sensei: Multi-Agent AI Coaching Platform (Hacklahoma 2026, Feb 2026). Built and deployed a multi-agent AI coaching app in 22 hours as part of a 4-person team, using Claude Sonnet API (Coach and Reflection agents with tool-use loops), TanStack Start, Cloudflare Workers, D1/SQLite, Drizzle ORM, Google Calendar API, and Google OAuth. Devpost: devpost.com/software/project-sensei',
-				'Sensei is an AI coaching assistant for overwhelmed students, built in 22 hours at Hacklahoma 2026 with a 4-person team. Two Claude agents (Coach and Reflection) run tool-use loops; the app runs on Cloudflare Workers with D1/SQLite and Drizzle ORM and integrates the Google Calendar API and Google OAuth.'
+				'Sensei: Multi-Agent AI Coaching Platform (Hacklahoma 2026, Feb 2026). Built and deployed a multi-agent AI coaching app in 24 hours as part of a 4-person team, using Claude Sonnet API (Coach and Reflection agents with tool-use loops), TanStack Start, Cloudflare Workers, D1/SQLite, Drizzle ORM, Google Calendar API, and Google OAuth. Devpost: devpost.com/software/project-sensei',
+				'Sensei is an AI coaching assistant for overwhelmed students, built in 24 hours at Hacklahoma 2026 with a 4-person team. Two Claude agents (Coach and Reflection) run tool-use loops; the app runs on Cloudflare Workers with D1/SQLite and Drizzle ORM and integrates the Google Calendar API and Google OAuth.'
 			],
 			next: ['Is he a team player?', 'What AI skills does he have?'],
 			refs: ['projects:Sensei', 'skills.technical:Multi-agent AI Architecture', 'skills.technical:Cloudflare Workers'] },
@@ -415,8 +415,8 @@
 			keys: [['teamwork', 6], ['team player', 6], ['collabor', 5], ['work with others', 5], ['cross functional', 5], ['colleague', 3], ['cooperat', 4]],
 			examples: ['is he a team player', 'does he collaborate well', 'how does he work with others'],
 			say: [
-				'He built Sensei in 22 hours as part of a 4-person team at Hacklahoma 2026, works in multidisciplinary research teams at TU, co-authored two peer-reviewed papers with Andrew Morin (Idaho National Labs), and served on the IndabaX-Zimbabwe organising committee in 2022 and 2023.',
-				'Collaboration runs through his record: a 4-person hackathon team that shipped Sensei in 22 hours, research co-authorship with Andrew Morin, cross-disciplinary research at TU, and committee roles such as IndabaX-Zimbabwe and the TU Graduate Student Association executive.'
+				'He built Sensei in 24 hours as part of a 4-person team at Hacklahoma 2026, works in multidisciplinary research teams at TU, co-authored two peer-reviewed papers with Andrew Morin (Idaho National Labs), and served on the IndabaX-Zimbabwe organising committee in 2022 and 2023.',
+				'Collaboration runs through his record: a 4-person hackathon team that shipped Sensei in 24 hours, research co-authorship with Andrew Morin, cross-disciplinary research at TU, and committee roles such as IndabaX-Zimbabwe and the TU Graduate Student Association executive.'
 			],
 			next: ['Has he led a team?', 'Is he a good communicator?'],
 			refs: ['skills.leadership_management:Cross-functional Team Leadership', 'projects:Sensei', 'achievements_extracurricular:IndabaX'] },
@@ -425,8 +425,8 @@
 			keys: [['problem solv', 6], ['learn', 4], ['fast learner', 6], ['adapt', 5], ['pressure', 4], ['deadline', 4], ['initiative', 4], ['curious', 4], ['self starter', 5], ['quick', 2], ['grow', 3]],
 			examples: ['is he a fast learner', 'how does he handle pressure', 'is he a problem solver', 'is he adaptable'],
 			say: [
-				'Two examples from the resume: he shipped Sensei, a multi-agent app, in 22 hours at Hacklahoma 2026, and in 2026 he completed the Google AI Professional Certificate, AI for App Deployment (Google) and NVIDIA DLI Building LLM Applications With Prompt Engineering. He also moved from leading an academic department in Zimbabwe to hands-on SOC work in the US.',
-				'He learns by building: a SIEM stack the SOC adopted as its standard during a single summer internship, a 22-hour hackathon app with a 4-person team, and new AI tooling put straight to use, such as MCP and the Claude API in Sensei (Feb 2026) and LangChain from NVIDIA DLI training (Sep 2026).'
+				'Two examples from the resume: he shipped Sensei, a multi-agent app, in 24 hours at Hacklahoma 2026, and in 2026 he completed the Google AI Professional Certificate, AI for App Deployment (Google) and NVIDIA DLI Building LLM Applications With Prompt Engineering. He also moved from leading an academic department in Zimbabwe to hands-on SOC work in the US.',
+				'He learns by building: a SIEM stack the SOC adopted as its standard during a single summer internship, a 24-hour hackathon app with a 4-person team, and new AI tooling put straight to use, such as MCP and the Claude API in Sensei (Feb 2026) and LangChain from NVIDIA DLI training (Sep 2026).'
 			],
 			next: ['What AI skills does he have?', 'What has he deployed?'],
 			refs: ['projects:Sensei', 'certifications:Google AI Professional Certificate', 'certifications:AI for App Deployment', 'certifications:Building LLM Applications'] },

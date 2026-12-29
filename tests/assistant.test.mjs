@@ -70,7 +70,7 @@ const supported = [
 	// Soft skills from resume evidence
 	{ q: 'Is he a good communicator?', topic: 'communication', expect: ['CISO and SOC leadership', '18 subjects'] },
 	{ q: 'Is he a team player?', topic: 'teamwork', expect: ['4-person team'] },
-	{ q: 'Is he a fast learner?', topic: 'learning', expect: ['22 hours'] },
+	{ q: 'Is he a fast learner?', topic: 'learning', expect: ['24 hours'] },
 	{ q: 'Is he a good mentor?', topic: 'mentoring', expect: ['2 MTech and 15 BTech'] }
 ];
 
@@ -282,7 +282,7 @@ check('hackathon facts state no competition result', () => {
 
 // Final wording (Will, 2026-11-11 round 2): he designed and directed the build, and
 // the product is a local AI egress guard. Checked per sentence or bullet, because
-// shared answers also describe other projects (e.g. Sensei "built in 22 hours").
+// shared answers also describe other projects (e.g. Sensei "built in 24 hours").
 check('hackathon wording says designed and directed, never "built" or "covert-egress"', () => {
 	const pieces = allFactText.flatMap((t) => t.split(/\n|(?<=\.)\s+/)).filter((p) => /shadowfenced|meta global ai/i.test(p));
 	assert.ok(pieces.length >= 4, 'hackathon sentences missing');
