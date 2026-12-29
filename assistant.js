@@ -44,7 +44,7 @@
 
 	var WHY_POINTS = [
 		'DEPLOYED: Deployed a full logging and detection stack in a live university SOC, adopted as its operational standard. Set success criteria before deployment, automated repeatable security reporting in Python, and presented quantified findings to the CISO and SOC leadership.',
-		'PUBLISHED: Two peer-reviewed papers with Andrew Morin at Pre-ICIS/WISP 2025 and WOSOC 2025 (co-located with NDSS Symposium). Doctoral research on SOC goal incongruency and goal-metric mapping.',
+		'PUBLISHED: Two peer-reviewed papers with Andrew Morin at Pre-ICIS/WISP 2025 and WOSOC 2025 (co-located with NDSS Symposium), and one with Tyler Moore at HICSS-60 (2027). Doctoral research on SOC goal incongruency and goal-metric mapping.',
 		'BUILDS AGENTIC AI SYSTEMS: Built SOC-Job-Task-Analyzer, an agentic LLM research pipeline with greater than 85 percent cross-model agreement across 49 SOC job descriptions and human-in-the-loop validation. Built and deployed Sensei, a multi-agent AI coaching app, in 24 hours as part of a 4-person team at Hacklahoma 2026.'
 	];
 
@@ -55,7 +55,7 @@
 
 	var EXP_SOC = "Security Operations Center Analyst / IT Security, The University of Tulsa (May 2025 - Aug 2025, full-time SOC internship). Deployed a full logging and detection stack in the operational SOC; it was adopted as the SOC's operational standard. Wrote Python automation for multi-source log ingestion and configured Cribl Stream pipelines; built custom Elastic Stack dashboards for lateral movement and credential dumping detection; validated detection rules against MITRE ATT&CK and MITRE D3FEND; presented quantified findings to the CISO and SOC leadership; authored installation guides, field dictionaries, and operational runbooks.";
 	var EXP_EXTERN = 'SOC Research Externship (Part-time), The University of Tulsa (Aug 2025 - Present). Investigate security events in a live university SOC and evaluate how well AI-augmented detection workflows support alert triage; track US-CERT and vendor advisories for situational awareness. Apply doctoral research on CISO-analyst strategic alignment in a live SOC environment.';
-	var EXP_GRA = 'Graduate Research Assistant and TU Cyber Fellow, The University of Tulsa (Aug 2023 - Present). Doctoral research on SOC goal incongruency, designing quantitative metrics that separate risk mitigated from activity volume. Dissertation adviser: Tyler Moore. Built SOC-Job-Task-Analyzer (greater than 85 percent cross-model agreement across 49 job descriptions). Published two peer-reviewed papers with Andrew Morin (Idaho National Labs) at Pre-ICIS/WISP 2025 and WOSOC/NDSS Symposium 2025; presented research at TU Research Day 2026.';
+	var EXP_GRA = 'Graduate Research Assistant and TU Cyber Fellow, The University of Tulsa (Aug 2023 - Present). Doctoral research on SOC goal incongruency, designing quantitative metrics that separate risk mitigated from activity volume. Dissertation adviser: Tyler Moore. Built SOC-Job-Task-Analyzer (greater than 85 percent cross-model agreement across 49 job descriptions). Published two peer-reviewed papers with Andrew Morin (Idaho National Labs) at Pre-ICIS/WISP 2025 and WOSOC/NDSS Symposium 2025, and one with Tyler Moore at HICSS-60 (2027); presented research at TU Research Day 2026.';
 	var EXP_HIT = 'Acting Department Chairperson and Lecturer, Harare Institute of Technology, Department of Computer Science (2012 - 2023), progressing from Teaching Assistant through Chairperson. Developed and delivered course materials for 18 subjects, including AI and Expert Systems, Neural Networks and Pattern Matching, Smartcard Cryptosystems, and Mobile Computing and Wireless Networks; supervised 2 MTech and 15 BTech research projects. As chair managing 10 faculty, launched 3 new degree programs (1 BTech, 2 MTech), digitized approximately 70 percent of departmental SOPs, and established an Industry Advisory Board of 8 experts.';
 
 	// ---- Topics -----------------------------------------------------------------
@@ -71,7 +71,7 @@
 			examples: ['who is wellington', 'tell me about wellington', 'give me a quick summary of his background', 'introduce him'],
 			say: [
 				'Wellington Gwavava is a SOC analyst and detection engineer completing a PhD in Cyber Studies at The University of Tulsa (expected May 2027). He deployed a full logging and detection stack in a live university SOC, adopted as its operational standard, and he builds agentic AI systems for security work. His working pattern: build the system, observe what it actually does, optimize for desired outcomes.',
-				'In short: SOC operations, detection engineering and AI security research. He has hands-on SOC experience at The University of Tulsa, two peer-reviewed papers on SOC goal incongruency, and a habit of building tools, from a multi-model LLM research pipeline to a multi-agent app shipped in 24 hours at Hacklahoma 2026. Before Tulsa he spent 2012 - 2023 at Harare Institute of Technology, ending as Acting Department Chairperson.',
+				'In short: SOC operations, detection engineering and AI security research. He has hands-on SOC experience at The University of Tulsa, three peer-reviewed papers on SOC goals and metrics, and a habit of building tools, from a multi-model LLM research pipeline to a multi-agent app shipped in 24 hours at Hacklahoma 2026. Before Tulsa he spent 2012 - 2023 at Harare Institute of Technology, ending as Acting Department Chairperson.',
 				'His headline is SOC Analyst | Detection Engineer | AI Security Researcher | PhD Candidate, Cyber Studies. The through-line is measurement: he builds a system, observes what it actually does, and optimizes for the outcome the organization wants, whether that is a SIEM deployment, a research metric or an AI agent.'
 			],
 			next: ['What has he deployed?', 'Has he led a team?', 'What is his research about?'],
@@ -373,8 +373,8 @@
 			keys: [['research', 5], ['phd', 3], ['dissertation', 5], ['doctoral', 4], ['paper', 4], ['publication', 5], ['published', 4], ['publish', 3], ['goal incongruency', 6], ['thesis', 4], ['adviser', 3], ['advisor', 3], ['hicss', 5], ['wosoc', 5], ['ndss', 5], ['wisp', 5], ['metric', 3]],
 			examples: ['what is his research about', 'what has he published', 'what is his dissertation on', 'list his publications'],
 			say: [
-				'Doctoral research on SOC goal incongruency, designing quantitative metrics that separate risk mitigated from activity volume. Dissertation adviser: Tyler Moore. Expected completion: May 2027. Published papers, both with Andrew Morin: "Measuring Strategy Coherence in Security Operations Centers: A Goal-Metric Mapping Framework" (Pre-ICIS/WISP 2025) and "Mismatched SOCs: A Case Study of Cybersecurity Goal Incongruency Within An Academic SOC" (WOSOC 2025, co-located NDSS Symposium, San Diego). A third paper, "Beyond Measuring Busyness", is forthcoming at HICSS-60 (2027).',
-				'His PhD asks why SOCs miss organizational goals even with the right tools. He designs metrics that measure risk mitigated rather than activity volume (tickets closed), under adviser Tyler Moore. Two peer-reviewed papers with Andrew Morin are out (Pre-ICIS/WISP 2025 and WOSOC 2025 at NDSS Symposium), and a third is forthcoming at HICSS-60 (2027). He presented the work at TU Research Day 2026.'
+				'Doctoral research on SOC goal incongruency, designing quantitative metrics that separate risk mitigated from activity volume. Dissertation adviser: Tyler Moore. Expected completion: May 2027. Published papers. With Andrew Morin: "Measuring Strategy Coherence in Security Operations Centers: A Goal-Metric Mapping Framework" (Pre-ICIS/WISP 2025) and "Mismatched SOCs: A Case Study of Cybersecurity Goal Incongruency Within An Academic SOC" (WOSOC 2025, co-located NDSS Symposium, San Diego). With Tyler Moore: "Beyond Measuring Busyness" (HICSS-60, 2027): hdl.handle.net/10125/114486',
+				'His PhD asks why SOCs miss organizational goals even with the right tools. He designs metrics that measure risk mitigated rather than activity volume (tickets closed), under adviser Tyler Moore. Two peer-reviewed papers with Andrew Morin are out (Pre-ICIS/WISP 2025 and WOSOC 2025 at NDSS Symposium), and a third, with Tyler Moore, is published at HICSS-60 (2027). He presented the work at TU Research Day 2026.'
 			],
 			next: ['What is his education?', 'Tell me about the simulator', 'Tell me about SOC-Job-Task-Analyzer'],
 			refs: ['projects:SOC Goal Incongruency Research', 'publications', 'skills.cybersecurity_direct:Quantitative Risk Metrics Design'] },
@@ -406,7 +406,7 @@
 			examples: ['is he a good communicator', 'can he present to executives', 'how are his communication skills', 'does he write documentation'],
 			say: [
 				'The resume shows it in practice: he presented quantified SOC findings to the CISO and SOC leadership, wrote the installation guides, field dictionaries and operational runbooks for the SOC deployment, presented his research at TU Research Day 2026, and taught 18 subjects as a lecturer.',
-				'He is used to explaining technical work to different audiences: CISO and SOC leadership (quantified findings), researchers (two peer-reviewed papers and TU Research Day 2026), students (18 subjects taught at Harare Institute of Technology) and operators (the runbooks and field dictionaries he authored).'
+				'He is used to explaining technical work to different audiences: CISO and SOC leadership (quantified findings), researchers (three peer-reviewed papers and TU Research Day 2026), students (18 subjects taught at Harare Institute of Technology) and operators (the runbooks and field dictionaries he authored).'
 			],
 			next: ['Is he a team player?', 'Has he led a team?'],
 			refs: ['experience:Security Operations Center Analyst', 'skills.academic_teaching:Lecture Delivery', 'achievements_extracurricular:Research Day 2026'] },
@@ -415,7 +415,7 @@
 			keys: [['teamwork', 6], ['team player', 6], ['collabor', 5], ['work with others', 5], ['cross functional', 5], ['colleague', 3], ['cooperat', 4]],
 			examples: ['is he a team player', 'does he collaborate well', 'how does he work with others'],
 			say: [
-				'He built Sensei in 24 hours as part of a 4-person team at Hacklahoma 2026, works in multidisciplinary research teams at TU, co-authored two peer-reviewed papers with Andrew Morin (Idaho National Labs), and served on the IndabaX-Zimbabwe organising committee in 2022 and 2023.',
+				'He built Sensei in 24 hours as part of a 4-person team at Hacklahoma 2026, works in multidisciplinary research teams at TU, co-authored two peer-reviewed papers with Andrew Morin (Idaho National Labs) and one with Tyler Moore, and served on the IndabaX-Zimbabwe organising committee in 2022 and 2023.',
 				'Collaboration runs through his record: a 4-person hackathon team that shipped Sensei in 24 hours, research co-authorship with Andrew Morin, cross-disciplinary research at TU, and committee roles such as IndabaX-Zimbabwe and the TU Graduate Student Association executive.'
 			],
 			next: ['Has he led a team?', 'Is he a good communicator?'],
@@ -473,7 +473,7 @@
 			examples: ['why should we hire wellington', 'why is he a good fit', 'what makes him stand out', 'what are his strengths'],
 			say: [
 				'Here is what the resume shows:\n\n' + WHY_POINTS.join('\n\n'),
-				'Three things, all from the resume: he deploys real SOC infrastructure (a full logging and detection stack, adopted as the SOC\'s operational standard), he builds agentic AI for security work (SOC-Job-Task-Analyzer, Sensei), and he researches why SOCs miss their goals, with two peer-reviewed papers on it.'
+				'Three things, all from the resume: he deploys real SOC infrastructure (a full logging and detection stack, adopted as the SOC\'s operational standard), he builds agentic AI for security work (SOC-Job-Task-Analyzer, Sensei), and he researches why SOCs miss their goals, with three peer-reviewed papers on it.'
 			],
 			next: ['Why is he a fit for detection engineering?', 'Has he led a team?', 'What AI projects has he built?'],
 			refs: ['experience:Security Operations Center Analyst', 'publications', 'projects:SOC-Job-Task-Analyzer', 'projects:Sensei'] },
