@@ -3,164 +3,154 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Architecture & Governance | WellyTG</title>
-    <style>
-        /* Crimson Sapphire theme (2026-11-12, d05 round 7). Fonts self-hosted in fonts/ (SIL OFL 1.1). */
-        @font-face { font-family: "Chakra Petch"; font-weight: 600; font-display: swap; src: url("fonts/chakra-petch-600.woff2") format("woff2"); }
-        @font-face { font-family: "Chakra Petch"; font-weight: 700; font-display: swap; src: url("fonts/chakra-petch-700.woff2") format("woff2"); }
-        @font-face { font-family: "IBM Plex Sans"; font-weight: 400 600; font-display: swap; src: url("fonts/ibm-plex-sans.woff2") format("woff2"); }
-        @font-face { font-family: "JetBrains Mono"; font-weight: 400 500; font-display: swap; src: url("fonts/jetbrains-mono.woff2") format("woff2"); }
-        :root {
-            --ground: #06080D; --panel: #0B111C; --panel-2: #101A2B; --hair: #1D2A40; --hair-2: #243146;
-            --ink: #E6ECF5; --ink-2: #B9C4D4; --mute: #8593AA; --steel: #AEBBCC; --steel-ink: #0A0F17;
-            --sapphire: #3D7BFF; --sapphire-deep: #0F52BA;
-            --f-display: "Chakra Petch", "Bahnschrift", "Segoe UI", system-ui, sans-serif;
-            --f-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
-            --f-mono: "JetBrains Mono", Consolas, ui-monospace, monospace;
-        }
-        * { box-sizing: border-box; }
-        body { font-family: var(--f-body); background: var(--ground); color: var(--ink-2); margin: 0; padding: 0; line-height: 1.6; }
-        .container { max-width: 1000px; margin: 0 auto; padding: 32px 24px; }
-        :focus-visible { outline: 2px solid var(--sapphire); outline-offset: 2px; }
-
-        header { border-bottom: 1px solid var(--hair); padding-bottom: 20px; margin-bottom: 24px; }
-        h1 { font: 700 clamp(26px, 4vw, 36px)/1.1 var(--f-display); letter-spacing: .03em; text-transform: uppercase; color: var(--ink); margin: 0; }
-        .sub-header { color: var(--mute); font-size: 1rem; margin: 10px 0 0; }
-
-        /* Tabs: steel for the selected tab, as in the dashboard */
-        .tabs { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 20px; }
-        .tab { font: 600 12px var(--f-display); letter-spacing: .16em; text-transform: uppercase; padding: 9px 20px; color: var(--mute); background: #111824; border: 0; cursor: pointer;
-            clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%); transition: color .14s ease, background-color .14s ease; }
-        .tab:hover { color: var(--ink); background: #172131; }
-        .tab.active { background: var(--steel); color: var(--steel-ink); }
-
-        .content-section { display: none; }
-        .content-section.active { display: block; }
-
-        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 10px; }
-        .item { background: var(--panel); padding: 18px 20px; border-left: 2px solid var(--sapphire-deep); }
-        .tag { font: 500 11px var(--f-mono); color: var(--sapphire); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 8px; display: block; }
-
-        h2 { font: 600 20px var(--f-display); margin-top: 0; }
-        h3 { font: 600 16px/1.3 var(--f-display); letter-spacing: .04em; text-transform: uppercase; color: var(--ink); margin: 0 0 8px; }
-        p { margin: 0 0 10px; }
-        strong { color: var(--ink); font-weight: 600; }
-
-        ul { padding-left: 18px; list-style: square; }
-        li { margin-bottom: 6px; }
-        li::marker { color: var(--sapphire); }
-
-        code { font-family: var(--f-mono); background: var(--panel-2); color: var(--ink); padding: 1px 5px; font-size: 0.88em; }
-
-        .btn-back { display: inline-block; margin-bottom: 20px; font: 600 11px var(--f-display); letter-spacing: .14em; text-transform: uppercase; color: var(--steel); text-decoration: none; }
-        .btn-back:hover { color: var(--ink); }
-
-        .protocol-box { background: var(--ground); border-left: 2px solid var(--sapphire); padding: 16px 18px; font: 13px/1.7 var(--f-mono); color: var(--ink-2); overflow-x: auto; }
-        @media (max-width: 640px) { .container { padding: 24px 16px; } }
-        @media (prefers-reduced-motion: reduce) { .tab { transition: none; } }
-    </style>
+    <meta name="description" content="How I run my desktop AI agent workspace with HAMS: a handshake protocol, governance files and drift detection. An interactive one-page explainer.">
+    <meta name="color-scheme" content="dark">
+    <title>HAMS Architecture & Governance | WellyTG</title>
+    <link rel="shortcut icon" type="image/x-icon" href="favicon.ico">
+    <link rel="icon" type="image/png" href="favicon-32x32.png" sizes="32x32">
+    <link rel="stylesheet" href="css/architecture.css">
 </head>
 <body>
     <div class="container">
-        <a href="index.html" class="btn-back">← Back to Portfolio</a>
-        <header>
-            <h1>Workspace Architecture & Governance</h1>
-            <p class="sub-header">Technical design patterns for a multi-agent, modular technical ecosystem.</p>
+        <a href="index.html" class="btn-back">&larr; Back to Portfolio</a>
+
+        <header class="hero">
+            <p class="kicker">Workspace architecture</p>
+            <h1>How I run my desktop with HAMS</h1>
+            <p class="lede">HAMS is the handshake protocol I use so several AI coding agents can work in one workspace on my PC without losing track of who changed what. Every session opens with a handshake, writes down what it did, and closes against a drift check.</p>
+            <div class="principles">
+                <div class="principle"><span class="tag">01 Handshake</span>No agent works in a folder without reading its rules and state first, and taking the lock.</div>
+                <div class="principle"><span class="tag">02 Write it down</span>Work only counts once it is in the journal and the state file.</div>
+                <div class="principle"><span class="tag">03 Detect drift</span>A hash baseline shows any change that no agent session recorded.</div>
+            </div>
+            <p class="legend"><span class="badge live">Running today</span> on my own PC &nbsp; <span class="badge proposal">Proposal</span> being packaged or still an idea. Click anything with a frame to see how it works.</p>
         </header>
 
-        <nav class="tabs">
-            <button type="button" class="tab active" onclick="showTab('ecosystem')">Ecosystem Mapping</button>
-            <button type="button" class="tab" onclick="showTab('governance')">Agent Governance</button>
-            <button type="button" class="tab" onclick="showTab('security')">Security Protocols</button>
+        <nav class="jump" aria-label="On this page">
+            <a href="#skeleton">1. Skeleton</a>
+            <a href="#lifecycle">2. A session</a>
+            <a href="#governance">3. Who writes what</a>
+            <a href="#drift">4. Drift check</a>
+            <a href="#gates">5. Human gates</a>
+            <a href="#feedback">6. Feedback</a>
         </nav>
 
-        <!-- TAB: Ecosystem -->
-        <section id="ecosystem" class="content-section active">
-            <div class="grid">
-                <div class="item">
-                    <span class="tag">Domain: Identity Root</span>
-                    <h3>@wellytg Profile</h3>
-                    <p>The centralized entry point for my professional presence. Manages the core mission and global identity across research and production.</p>
-                </div>
-                <div class="item">
-                    <span class="tag">Domain: Research Hub</span>
-                    <h3>The Paradox Suite</h3>
-                    <p>Home to the <strong>SOC Strategic Alignment</strong> research. Features modular simulators, data explorers, and LLM agreement dashboards.</p>
-                </div>
-                <div class="item">
-                    <span class="tag">Domain: Production</span>
-                    <h3>Flagship MVPs</h3>
-                    <p>High-impact prototypes like <strong>DigiVault</strong> and <strong>SPYN</strong>. Built using demo-driven development (DDD) and rapid sprint patterns.</p>
-                </div>
-                <div class="item">
-                    <span class="tag">Domain: Infrastructure</span>
-                    <h3>GitHub Master</h3>
-                    <p>The DevOps silo responsible for CI/CD, repository hygiene, and system-wide security hooks across 20+ repositories.</p>
-                </div>
+        <!-- 1. Skeleton -->
+        <section id="skeleton" class="block">
+            <h2><span class="num">1</span> The OS skeleton: where things live</h2>
+            <p class="intro">The workspace is one root with numbered domain folders. Each domain has its own agent and its own copy of the governance files. A small engine folder holds the scripts that check and sync everything. Click a folder or file.</p>
+            <div class="split">
+                <div class="tree" id="tree" aria-label="Workspace layout"></div>
+                <aside class="detail" id="tree-detail" aria-live="polite"></aside>
             </div>
         </section>
 
-        <!-- TAB: Governance -->
-        <section id="governance" class="content-section">
-            <div class="item" style="margin-bottom: 20px;">
-                <h3>Multi-Agent Orchestration</h3>
-                <p>I utilize a specialized agent strategy to maintain high velocity without sacrificing code quality. Each agent has a defined scope and operational protocol.</p>
+        <!-- 2. Lifecycle -->
+        <section id="lifecycle" class="block">
+            <h2><span class="num">2</span> One agent session, start to finish</h2>
+            <p class="intro">Every piece of work follows the same seven steps. Click a step, or use Next to walk through it. The files a step touches link back to the skeleton above.</p>
+            <ol class="flow" id="flow"></ol>
+            <div class="flow-controls">
+                <button type="button" class="btn" id="flow-prev">Previous</button>
+                <button type="button" class="btn primary" id="flow-next">Next step</button>
             </div>
-            <div class="grid">
-                <div class="item">
-                    <span class="tag">Gemini (DevOps)</span>
-                    <p>Focused on repo management, sync status, and architectural integrity. Operates via the <code>.context.md</code> state-tracking system.</p>
-                </div>
-                <div class="item">
-                    <span class="tag">Claude (Engineering)</span>
-                    <p>Primary agent for deep feature implementation and technical refactoring. Operates via <code>CLAUDE.md</code> instructions.</p>
-                </div>
-            </div>
-            <div class="item" style="margin-top: 20px;">
-                <span class="tag">The Bridge Protocol</span>
-                <p>To prevent state drift between agents, a universal <code>PROJECT_STATUS.md</code> serves as the cross-agent handshake, documenting the current sprint state.</p>
-            </div>
+            <aside class="detail wide" id="flow-detail" aria-live="polite"></aside>
         </section>
 
-        <!-- TAB: Security -->
-        <section id="security" class="content-section">
-            <div class="grid">
-                <div class="item">
-                    <h3>Production Isolation</h3>
-                    <p>A strict <strong>"Prod-Only"</strong> remote strategy ensures that internal development context (prompts, thinking logs, agent history) never leaks to public repositories.</p>
-                    <ul>
-                        <li>Local-only artifacts are git-ignored at the root.</li>
-                        <li>Public repos contain only production code and high-level architecture docs.</li>
-                    </ul>
+        <!-- 3. Governance -->
+        <section id="governance" class="block">
+            <h2><span class="num">3</span> Governance: who may write what</h2>
+            <p class="intro">Each file answers one question, and each has a clear owner. Pick a role to see what it writes, what it only reads, and what it must not touch.</p>
+            <div class="roles" id="roles" role="group" aria-label="Roles"></div>
+            <div class="table-wrap">
+                <table class="gov" id="gov-table">
+                    <thead>
+                        <tr><th scope="col">File</th><th scope="col">Question it answers</th><th scope="col" id="gov-role-head">Access</th></tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+            <p class="note" id="role-note"></p>
+        </section>
+
+        <!-- 4. Drift -->
+        <section id="drift" class="block">
+            <h2><span class="num">4</span> How drift is handled</h2>
+            <p class="intro">Drift is any change to the workspace that no agent session wrote down. The check compares every file's hash with the last reviewed baseline, then matches each change against what sessions recorded in their journals. Try it: make some changes, run the check, then review and refresh.</p>
+            <div class="sim">
+                <div class="sim-actions">
+                    <p class="sim-label">Make a change</p>
+                    <button type="button" class="btn" data-act="logged">Agent edits a draft and logs it</button>
+                    <button type="button" class="btn" data-act="unlogged">A file changes with no log entry</button>
+                    <button type="button" class="btn" data-act="added">A new file appears</button>
+                    <button type="button" class="btn" data-act="removed">A file is deleted</button>
+                    <button type="button" class="btn" data-act="pinned">The rules file is edited</button>
+                    <p class="sim-label">Then</p>
+                    <button type="button" class="btn primary" data-act="check">Run drift check</button>
+                    <button type="button" class="btn" data-act="refresh" id="btn-refresh" disabled>Review and refresh baseline</button>
+                    <button type="button" class="btn ghost" data-act="reset">Reset</button>
                 </div>
-                <div class="item">
-                    <h3>Automated Guardrails</h3>
-                    <p>Custom pre-commit hooks are deployed system-wide to enforce security and privacy standards before any code reaches GitHub.</p>
-                    <div class="protocol-box">
-                        # Security Hook v1.2<br>
-                        IF secret_detected() OR ai_context_detected():<br>
-                        &nbsp;&nbsp;BLOCK_COMMIT()<br>
-                        &nbsp;&nbsp;ALERT_USER()
+                <div class="sim-state">
+                    <div class="sim-cols">
+                        <div>
+                            <p class="sim-label">Files now</p>
+                            <ul class="files" id="sim-files"></ul>
+                        </div>
+                        <div>
+                            <p class="sim-label">Session journal</p>
+                            <ul class="ledger" id="sim-ledger"></ul>
+                        </div>
                     </div>
+                    <p class="sim-label">Drift report</p>
+                    <div class="report" id="sim-report" aria-live="polite"></div>
                 </div>
+            </div>
+            <div class="grid three">
+                <div class="item"><span class="tag">Nested baselines</span><p>Baselines exist at three levels: a project, its domain, and the whole workspace. A close refreshes them from the inside out, then runs one check at the top to confirm nothing is left over.</p></div>
+                <div class="item"><span class="tag">Detection, not prevention</span><p>Like git, the check tells you what changed. It does not stop the change. That is a deliberate trade-off for speed, and it is the first thing I want feedback on (section 6).</p></div>
+                <div class="item"><span class="tag">Nothing is deleted</span><p>Stale locks, old outputs and replaced files move to an archive folder with a dated name and a journal line. Cleanups take a backup first.</p></div>
             </div>
         </section>
 
-        <footer style="margin-top: 60px; font-size: 0.8rem; color: #8b949e; text-align: center;">
-            Built with <code>Vanilla JS</code> & <code>Multi-Agent Sync</code> · 2026
-        </footer>
+        <!-- 5. Gates -->
+        <section id="gates" class="block">
+            <h2><span class="num">5</span> Human gates</h2>
+            <p class="intro">Agents prepare. I decide. Anything that leaves the workspace or can't be undone waits in the root state file until I say yes in a session.</p>
+            <div class="gates">
+                <div class="gate stop"><span class="tag">Waits for my yes</span><ul><li>Pushing to a remote or merging</li><li>Publishing a page or a post</li><li>Sending an email or message</li><li>Anything that costs money</li><li>Changing a rules file (agents may only propose)</li><li>Rotating or trimming a journal</li></ul></div>
+                <div class="gate go"><span class="tag">Agents may do alone</span><ul><li>Read anything in their own domain</li><li>Edit and stage work in their own domain</li><li>Write their journal, state and status files</li><li>Drop a message in the root inbox</li><li>Archive (not delete) stale files, with a log line</li><li>Run the drift check</li></ul></div>
+            </div>
+        </section>
+
+        <!-- 6. Feedback -->
+        <section id="feedback" class="block">
+            <h2><span class="num">6</span> Where I want your input</h2>
+            <p class="intro">This works for one person on one PC. These are the open questions I'd most like a second opinion on. If you run something similar, I'd love to compare notes.</p>
+            <ol class="questions">
+                <li><strong>Detection vs. enforcement.</strong> An agent can write any file it can reach, so the protocol mostly detects rather than prevents. Is it worth moving to OS-level controls, such as a separate user account per agent or read-only folders outside its domain, or does that cost more speed than it saves?</li>
+                <li><strong>Who refreshes the baseline?</strong> Today the root session refreshes it after review. Should a refresh need a signed or human-approved step, so a misbehaving session can't hide its own changes?</li>
+                <li><strong>Stale locks.</strong> Locks are plain files that a crashed session can leave behind. Time-based expiry, a heartbeat, or keep it manual?</li>
+                <li><strong>Journal growth.</strong> Append-only journals get long. Rotate by date, summarise into the status file, or both?</li>
+                <li><strong>The skeleton as a product.</strong> <span class="badge proposal">Proposal</span> I'm packaging the engine scripts and folder template so the same setup can be installed on a fresh machine (PowerShell 7, trial run on a VM first). What would you need to see before trying it?</li>
+                <li><strong>Cloud and local agents.</strong> Cloud agents work from GitHub and can't see the local journals. What's the cleanest way to sync them: a status file in the repo, a brief handed over each time, or something else?</li>
+            </ol>
+            <p class="cta">Reach me through the <a href="index.html#contact">contact links on my portfolio</a>.</p>
+        </section>
+
+        <!-- Context -->
+        <section id="around" class="block">
+            <h2><span class="num">+</span> Around the workspace</h2>
+            <div class="grid">
+                <div class="item"><span class="tag">Domain: Research</span><h3>Research hub</h3><p>Home to the SOC strategic alignment research and the Goal Coherence Matrix tools: simulators, data explorers and LLM agreement dashboards.</p></div>
+                <div class="item"><span class="tag">Domain: Production</span><h3>Flagship builds</h3><p>Prototypes like DigiVault and SPYN, built with demo-driven development and short sprints. Each lives in its own repository.</p></div>
+                <div class="item"><span class="tag">Production isolation</span><h3>Prod-only remotes</h3><p>Journals, prompts, state files and agent history stay local and git-ignored. Public repositories hold production code and high-level architecture notes only.</p></div>
+                <div class="item"><span class="tag">Automated guardrails</span><h3>Pre-commit checks</h3><p>Hooks scan for secrets and agent context before anything reaches GitHub.</p><div class="protocol-box">IF secret_detected() OR ai_context_detected():<br>&nbsp;&nbsp;BLOCK_COMMIT()<br>&nbsp;&nbsp;ALERT_USER()</div></div>
+            </div>
+        </section>
+
+        <footer class="foot">Built with plain HTML, CSS and vanilla JS. No frameworks. &middot; 2026</footer>
     </div>
 
-    <script>
-        function showTab(tabId) {
-            // Update Tab UI
-            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-            event.target.classList.add('active');
-
-            // Update Content UI
-            document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active'));
-            document.getElementById(tabId).classList.add('active');
-        }
-    </script>
+    <script src="js/architecture.js"></script>
 </body>
 </html>

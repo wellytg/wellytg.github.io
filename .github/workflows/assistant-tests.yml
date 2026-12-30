@@ -6,6 +6,8 @@ on:
   push:
     paths:
       - 'assistant.js'
+      - 'js/architecture.js'
+      - 'architecture.html'
       - 'tests/**'
       - 'index.html'
       - '.github/workflows/assistant-tests.yml'
@@ -27,5 +29,7 @@ jobs:
           node-version: '20'
       - name: Assistant tests
         run: node tests/assistant.test.mjs
+      - name: Architecture explainer tests
+        run: node tests/architecture.test.mjs
       - name: Register trace (skips without REGISTER_PATH)
         run: node tests/register_trace.test.mjs
