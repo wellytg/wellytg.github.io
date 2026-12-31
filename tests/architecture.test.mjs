@@ -2,6 +2,7 @@
 // Checks the architecture explainer's data: every file a session step names exists in the
 // skeleton, every governance row covers every role, and the drift model reports what it should.
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
@@ -34,36 +35,55 @@ check('every governance row covers every role with a known access level', () => 
 		assert.ok(['w', 'p', 'r', 'x'].includes(g[r.id][0]), `${g.file}/${r.id} bad level`);
 	}));
 });
-check('domain agents can never refresh a baseline or write the rules file', () => {
-	const row = (f) => A.GOV.find((g) => g.file.startsWith(f));
-	assert.notEqual(row('.drift_baseline').domain[0], 'w');
-	assert.notEqual(row('CLAUDE.md').domain[0], 'w');
+const row = (f) => A.GOV.find((g) => g.file === f);
+check('rules files change only through a proposal', () => {
+	['Main Rules.md', '.context.md'].forEach((f) => {
+		assert.notEqual(row(f).domain[0], 'w');
+		assert.notEqual(row(f).root[0], 'w');
+	});
 });
-check('hash is stable and changes with content', () => {
-	assert.equal(A.hash('abc'), A.hash('abc'));
-	assert.notEqual(A.hash('abc'), A.hash('abd'));
-	assert.match(A.hash('x'), /^[0-9a-f]{8}$/);
+check('sessions refresh baselines, and the lock is cleared in the close step', () => {
+	assert.equal(row('.manifest_baseline.json').domain[0], 'w');
+	const close = A.STEPS.find((s) => s.short === 'Close');
+	assert.ok(close.writes.includes('baseline') && close.writes.includes('lock'));
+});
+check('the plan comes before any domain file is written', () => {
+	const plan = A.STEPS.find((s) => s.short === 'Plan').n;
+	A.STEPS.filter((s) => s.n <= plan).forEach((s) => assert.ok(!s.writes.some((id) => ['lock', 'staged', 'dstate', 'baseline'].includes(id))));
+});
+check('retired or private names stay off the page', () => {
+	const page = ['../architecture.html', '../js/architecture.js'].map((p) => readFileSync(new URL(p, import.meta.url), 'utf8')).join('\n');
+	['_manifest.md', '.drift_baseline', 'Client', 'Job_'].forEach((w) => assert.ok(!page.includes(w), `found ${w}`));
 });
 check('no change means no drift', () => {
 	const f = A.initialFiles();
-	assert.deepEqual(A.diff(A.snapshot(f), f, []), []);
+	assert.deepEqual(A.diff(A.snapshot(f), f), []);
 });
-check('drift report separates recorded, untracked and pinned changes', () => {
+check('the drift report lists added, modified and removed files and gives no reason', () => {
 	const f = A.initialFiles();
 	const base = A.snapshot(f);
-	f['drafts/section2.md'] = 'v2';
-	f['scripts/score.py'] = 'changed';
-	f['new.csv'] = 'x';
+	f['scripts/score.py'] += 5;
+	f['new.csv'] = 700;
 	delete f['notes/old_ideas.md'];
-	f['CLAUDE.md'] = 'edited';
-	const ledger = [{ file: 'drafts/section2.md', text: 'logged' }];
-	const by = Object.fromEntries(A.diff(base, f, ledger).map((c) => [c.file, c]));
-	assert.equal(by['drafts/section2.md'].kind, 'modified');
-	assert.equal(by['drafts/section2.md'].recorded, true);
-	assert.equal(by['scripts/score.py'].recorded, false);
-	assert.equal(by['new.csv'].kind, 'added');
-	assert.equal(by['notes/old_ideas.md'].kind, 'removed');
-	assert.equal(by['CLAUDE.md'].pinned, true);
+	assert.deepEqual(A.diff(base, f), [
+		{ file: 'new.csv', kind: 'added' },
+		{ file: 'notes/old_ideas.md', kind: 'removed' },
+		{ file: 'scripts/score.py', kind: 'modified' },
+	]);
+});
+check('a clean close leaves no drift', () => {
+	const f = A.initialFiles();
+	const s = A.closeSession(A.snapshot(f), f, 700);
+	assert.equal(s.refreshed, true);
+	assert.deepEqual(A.diff(s.baseline, f), []);
+});
+check('a close does not hide drift nobody explained', () => {
+	const f = A.initialFiles();
+	const base = A.snapshot(f);
+	f['scripts/score.py'] += 5;
+	const s = A.closeSession(base, f, 700);
+	assert.equal(s.refreshed, false);
+	assert.ok(A.diff(s.baseline, f).some((c) => c.file === 'scripts/score.py'));
 });
 
 console.log(`\n${passed} passed, ${failed} failed`);

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="How I run my desktop AI agent workspace with HAMS: a handshake protocol, governance files and drift detection. An interactive one-page explainer.">
+    <meta name="description" content="How I run my desktop AI agent workspace with HAMS, a hierarchical AI management system: a session handshake, governance files and drift detection. An interactive one-page explainer.">
     <meta name="color-scheme" content="dark">
     <title>HAMS Architecture & Governance | WellyTG</title>
     <link rel="shortcut icon" type="image/x-icon" href="favicon.ico">
@@ -17,11 +17,11 @@
         <header class="hero">
             <p class="kicker">Workspace architecture</p>
             <h1>How I run my desktop with HAMS</h1>
-            <p class="lede">HAMS is the handshake protocol I use so several AI coding agents can work in one workspace on my PC without losing track of who changed what. Every session opens with a handshake, writes down what it did, and closes against a drift check.</p>
+            <p class="lede">HAMS (Hierarchical AI Management System) is how I let several AI agents work in one workspace on my PC without losing track of what changed. Every session opens with a handshake, works from a plan I approved, and writes down what it did before it closes.</p>
             <div class="principles">
-                <div class="principle"><span class="tag">01 Handshake</span>No agent works in a folder without reading its rules and state first, and taking the lock.</div>
-                <div class="principle"><span class="tag">02 Write it down</span>Work only counts once it is in the journal and the state file.</div>
-                <div class="principle"><span class="tag">03 Detect drift</span>A hash baseline shows any change that no agent session recorded.</div>
+                <div class="principle"><span class="tag">01 Handshake</span>An agent reads its rules and state first, then takes a lock before it changes anything.</div>
+                <div class="principle"><span class="tag">02 Write it down</span>A session is finished only when its state, journal and status files are updated.</div>
+                <div class="principle"><span class="tag">03 Detect drift</span>A saved list of files and times shows what changed since the last clean close.</div>
             </div>
             <p class="legend"><span class="badge live">Running today</span> on my own PC &nbsp; <span class="badge proposal">Proposal</span> being packaged or still an idea. Click anything with a frame to see how it works.</p>
         </header>
@@ -38,7 +38,7 @@
         <!-- 1. Skeleton -->
         <section id="skeleton" class="block">
             <h2><span class="num">1</span> The OS skeleton: where things live</h2>
-            <p class="intro">The workspace is one root with numbered domain folders. Each domain has its own agent and its own copy of the governance files. A small engine folder holds the scripts that check and sync everything. Click a folder or file.</p>
+            <p class="intro">The workspace is one root with numbered domain folders. Each domain has its own agent role and its own set of governance files. One rules file at the root applies to all of them, and a small engine folder holds the scripts that check and sync. Names are simplified here. Click a folder or file.</p>
             <div class="split">
                 <div class="tree" id="tree" aria-label="Workspace layout"></div>
                 <aside class="detail" id="tree-detail" aria-live="polite"></aside>
@@ -60,7 +60,7 @@
         <!-- 3. Governance -->
         <section id="governance" class="block">
             <h2><span class="num">3</span> Governance: who may write what</h2>
-            <p class="intro">Each file answers one question, and each has a clear owner. Pick a role to see what it writes, what it only reads, and what it must not touch.</p>
+            <p class="intro">Each file answers one question, and each has a clear owner. Pick a role to see what it writes, what it only proposes and what it only reads.</p>
             <div class="roles" id="roles" role="group" aria-label="Roles"></div>
             <div class="table-wrap">
                 <table class="gov" id="gov-table">
@@ -76,24 +76,24 @@
         <!-- 4. Drift -->
         <section id="drift" class="block">
             <h2><span class="num">4</span> How drift is handled</h2>
-            <p class="intro">Drift is any change to the workspace that no agent session wrote down. The check compares every file's hash with the last reviewed baseline, then matches each change against what sessions recorded in their journals. Try it: make some changes, run the check, then review and refresh.</p>
+            <p class="intro">Drift is any change since the last clean close. The script compares each file's last-modified time with a saved baseline and lists what was added, modified or removed. It can't tell why, so the agent asks me. A session that closes properly refreshes the baseline, so its own work doesn't show up. Try it.</p>
             <div class="sim">
                 <div class="sim-actions">
                     <p class="sim-label">Make a change</p>
-                    <button type="button" class="btn" data-act="logged">Agent edits a draft and logs it</button>
-                    <button type="button" class="btn" data-act="unlogged">A file changes with no log entry</button>
+                    <button type="button" class="btn" data-act="session">A session edits a draft and closes properly</button>
+                    <button type="button" class="btn" data-act="edit">A file changes outside a session</button>
                     <button type="button" class="btn" data-act="added">A new file appears</button>
                     <button type="button" class="btn" data-act="removed">A file is deleted</button>
-                    <button type="button" class="btn" data-act="pinned">The rules file is edited</button>
+                    <button type="button" class="btn" data-act="rules">The rules file is edited</button>
                     <p class="sim-label">Then</p>
                     <button type="button" class="btn primary" data-act="check">Run drift check</button>
-                    <button type="button" class="btn" data-act="refresh" id="btn-refresh" disabled>Review and refresh baseline</button>
+                    <button type="button" class="btn" data-act="refresh" id="btn-refresh" disabled>Explain and refresh baseline</button>
                     <button type="button" class="btn ghost" data-act="reset">Reset</button>
                 </div>
                 <div class="sim-state">
                     <div class="sim-cols">
                         <div>
-                            <p class="sim-label">Files now</p>
+                            <p class="sim-label">Files and modified times</p>
                             <ul class="files" id="sim-files"></ul>
                         </div>
                         <div>
@@ -106,19 +106,19 @@
                 </div>
             </div>
             <div class="grid three">
-                <div class="item"><span class="tag">Nested baselines</span><p>Baselines exist at three levels: a project, its domain, and the whole workspace. A close refreshes them from the inside out, then runs one check at the top to confirm nothing is left over.</p></div>
-                <div class="item"><span class="tag">Detection, not prevention</span><p>Like git, the check tells you what changed. It does not stop the change. That is a deliberate trade-off for speed, and it is the first thing I want feedback on (section 6).</p></div>
-                <div class="item"><span class="tag">Nothing is deleted</span><p>Stale locks, old outputs and replaced files move to an archive folder with a dated name and a journal line. Cleanups take a backup first.</p></div>
+                <div class="item"><span class="tag">Nested baselines</span><p>A project, its domain and the whole workspace can each have a baseline. A session refreshes the ones for the folders it touched, and leaves a folder alone if its drift was never explained.</p></div>
+                <div class="item"><span class="tag">Detection, not prevention</span><p>The check tells me that a file changed. It does not stop the change, and because it uses file times and not contents, it can be fooled. Only the rules files are hashed. That is a trade-off for speed, and the first thing I want feedback on (section 6).</p></div>
+                <div class="item"><span class="tag">Archive first</span><p>Replaced files and finished proposals move to a dated archive folder, with a journal line. Deleting is the exception and needs my approval.</p></div>
             </div>
         </section>
 
         <!-- 5. Gates -->
         <section id="gates" class="block">
             <h2><span class="num">5</span> Human gates</h2>
-            <p class="intro">Agents prepare. I decide. Anything that leaves the workspace or can't be undone waits in the root state file until I say yes in a session.</p>
+            <p class="intro">Agents prepare. I decide. An agent plans before it writes, and anything that leaves the workspace or can't be undone waits until I say yes in a session.</p>
             <div class="gates">
-                <div class="gate stop"><span class="tag">Waits for my yes</span><ul><li>Pushing to a remote or merging</li><li>Publishing a page or a post</li><li>Sending an email or message</li><li>Anything that costs money</li><li>Changing a rules file (agents may only propose)</li><li>Rotating or trimming a journal</li></ul></div>
-                <div class="gate go"><span class="tag">Agents may do alone</span><ul><li>Read anything in their own domain</li><li>Edit and stage work in their own domain</li><li>Write their journal, state and status files</li><li>Drop a message in the root inbox</li><li>Archive (not delete) stale files, with a log line</li><li>Run the drift check</li></ul></div>
+                <div class="gate stop"><span class="tag">Waits for my yes</span><ul><li>Pushing to a remote or merging</li><li>Publishing a page or a post</li><li>Sending an email or message</li><li>Anything that costs money</li><li>Changing a rules file or an engine script (agents may only propose)</li><li>Deleting files</li></ul></div>
+                <div class="gate go"><span class="tag">Agents do as routine</span><ul><li>Read their own domain and the shared rules</li><li>Run the drift check and report what it finds</li><li>Carry out a plan I approved, inside their own domain</li><li>Stage changes as proposed_ or patch_ copies</li><li>Keep their state, journal and status files up to date</li><li>Leave a note in the inbox</li></ul></div>
             </div>
         </section>
 
@@ -128,11 +128,11 @@
             <p class="intro">This works for one person on one PC. These are the open questions I'd most like a second opinion on. If you run something similar, I'd love to compare notes.</p>
             <ol class="questions">
                 <li><strong>Detection vs. enforcement.</strong> An agent can write any file it can reach, so the protocol mostly detects rather than prevents. Is it worth moving to OS-level controls, such as a separate user account per agent or read-only folders outside its domain, or does that cost more speed than it saves?</li>
-                <li><strong>Who refreshes the baseline?</strong> Today the root session refreshes it after review. Should a refresh need a signed or human-approved step, so a misbehaving session can't hide its own changes?</li>
-                <li><strong>Stale locks.</strong> Locks are plain files that a crashed session can leave behind. Time-based expiry, a heartbeat, or keep it manual?</li>
+                <li><strong>Who refreshes the baseline?</strong> Today each session refreshes the baseline for the folders it touched. That is quick, but a misbehaving session could hide its own changes. Should a refresh need a second agent or a human-approved step?</li>
+                <li><strong>Stale locks.</strong> Locks are plain files that a crashed session leaves behind on purpose, so the next one asks me. Is time-based expiry or a heartbeat better than asking?</li>
                 <li><strong>Journal growth.</strong> Append-only journals get long. Rotate by date, summarise into the status file, or both?</li>
                 <li><strong>The skeleton as a product.</strong> <span class="badge proposal">Proposal</span> I'm packaging the engine scripts and folder template so the same setup can be installed on a fresh machine (PowerShell 7, trial run on a VM first). What would you need to see before trying it?</li>
-                <li><strong>Cloud and local agents.</strong> Cloud agents work from GitHub and can't see the local journals. What's the cleanest way to sync them: a status file in the repo, a brief handed over each time, or something else?</li>
+                <li><strong>Cloud and local agents.</strong> Cloud agents work from GitHub and can't see the local rules or journals, so their work can miss context. What's the cleanest way to sync them: a status file in the repo, a brief handed over each time, or something else?</li>
             </ol>
             <p class="cta">Reach me through the <a href="index.html#contact">contact links on my portfolio</a>.</p>
         </section>
@@ -143,8 +143,8 @@
             <div class="grid">
                 <div class="item"><span class="tag">Domain: Research</span><h3>Research hub</h3><p>Home to the SOC strategic alignment research and the Goal Coherence Matrix tools: simulators, data explorers and LLM agreement dashboards.</p></div>
                 <div class="item"><span class="tag">Domain: Production</span><h3>Flagship builds</h3><p>Prototypes like DigiVault and SPYN, built with demo-driven development and short sprints. Each lives in its own repository.</p></div>
-                <div class="item"><span class="tag">Production isolation</span><h3>Prod-only remotes</h3><p>Journals, prompts, state files and agent history stay local and git-ignored. Public repositories hold production code and high-level architecture notes only.</p></div>
-                <div class="item"><span class="tag">Automated guardrails</span><h3>Pre-commit checks</h3><p>Hooks scan for secrets and agent context before anything reaches GitHub.</p><div class="protocol-box">IF secret_detected() OR ai_context_detected():<br>&nbsp;&nbsp;BLOCK_COMMIT()<br>&nbsp;&nbsp;ALERT_USER()</div></div>
+                <div class="item"><span class="tag">Production isolation</span><h3>Prod-only remotes</h3><p>Journals, prompts, state files and agent history stay on my PC. Public repositories hold production code and high-level architecture notes only.</p></div>
+                <div class="item"><span class="tag">Automated guardrails</span><h3>Pre-commit checks</h3><p>A hook in most of my repositories blocks commits of key files, .env files and agent context files. It goes by file name; it doesn't read what is inside.</p><div class="protocol-box">IF is_key_or_env_file(name) OR is_agent_context_file(name):<br>&nbsp;&nbsp;BLOCK_COMMIT()<br>&nbsp;&nbsp;ALERT_USER()</div></div>
             </div>
         </section>
 

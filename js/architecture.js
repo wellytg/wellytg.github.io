@@ -8,196 +8,191 @@
 	var TREE = {
 		id: 'root', name: 'workspace/', dir: true, open: true, status: 'live',
 		title: 'Workspace root',
-		what: 'One folder for everything. The root session works here and is the only agent that looks across domains.',
+		what: 'One folder for everything. The root session works here and is the only one that looks across domains. It coordinates; it does not do domain work.',
 		writer: 'Root session', reader: 'Everyone', when: 'Always present',
 		children: [
-			{ id: 'system', name: '_SYSTEM/', dir: true, open: true, status: 'live',
+			{ id: 'rules', name: 'Main Rules.md', status: 'live', title: 'Shared rules',
+				what: 'The single source of truth for how agents behave here: plan first, stage changes, record the session, ask before anything leaves the workspace. Files such as CLAUDE.md and GEMINI.md only point an agent to it.',
+				writer: 'Root, with my approval', reader: 'Every agent at open', when: 'Rarely, as a new version' },
+			{ id: 'system', name: '_SYSTEM/DEV/', dir: true, open: true, status: 'live',
 				title: 'Engine',
-				what: 'The scripts that make the protocol work. Agents run them; they never edit them.',
-				writer: 'Me, by hand', reader: 'Root and domain agents', when: 'Changes only with my yes',
+				what: 'The scripts that do the checking and syncing. Agents run them. A change to one is staged, tested against the governance test suite, and goes in only with my approval.',
+				writer: 'Root, with my approval', reader: 'Every agent', when: 'When a change is approved',
 				children: [
-					{ id: 'driftps', name: 'drift_check.ps1', status: 'live', title: 'Drift check script',
-						what: 'Hashes every file under a folder and compares the result with that folder\'s saved baseline. Reports added, modified and removed files, and flags any change that no agent session recorded. -Check reports; -Refresh saves a new baseline.',
-						writer: 'Me', reader: 'Root (refresh), domain agents (check)', when: 'At session open and at close' },
+					{ id: 'driftps', name: 'check_drift_baseline.ps1', status: 'live', title: 'Drift check script',
+						what: 'Lists every file under a folder with its last-modified time and compares that with the folder\'s saved baseline. It reports files added, modified and removed. It does not read file contents or journals, so it says what changed and never why.',
+						writer: 'Root, with my approval', reader: 'Every agent', when: 'Check at open, refresh at close' },
+					{ id: 'auditps', name: 'audit_directives.ps1', status: 'live', title: 'Sentinel Scan',
+						what: 'Hashes each domain\'s rules file with SHA-256 and compares it with the pinned value, so an edited, missing or renamed rules file raises an alert. It also checks that each governed folder has its four files.',
+						writer: 'Root, with my approval', reader: 'Root session', when: 'When a root session opens' },
 					{ id: 'syncps', name: 'sync_dashboard.ps1', status: 'live', title: 'Dashboard sync',
-						what: 'Reads every STATE.json and the root inbox and rebuilds the dashboard, including how many inbox entries are still unreconciled.',
-						writer: 'Me', reader: 'Root session', when: 'Last step of a close' },
-					{ id: 'backups', name: 'backups/', dir: true, status: 'live', title: 'Backups',
-						what: 'Dated copies taken before any cleanup or bulk edit, so every change can be rolled back.',
-						writer: 'Root session', reader: 'Me', when: 'Before cleanups' },
-					{ id: 'templates', name: 'templates/', dir: true, status: 'proposal', title: 'Domain template',
+						what: 'Reads the state files, status files and inbox and rebuilds the dashboard data, including which inbox entries are still open.',
+						writer: 'Root, with my approval', reader: 'Root session', when: 'After records change' },
+					{ id: 'templates', name: 'domain template', dir: true, status: 'proposal', title: 'Domain template',
 						what: 'The empty set of governance files a new domain starts with. Packaging this with the engine is what turns my workspace into a reusable skeleton that installs on a fresh machine.',
-						writer: 'Me', reader: 'Installer', when: 'When a domain is created' }
+						writer: 'Root, with my approval', reader: 'Installer', when: 'When a domain is created' }
 				] },
 			{ id: 'rstate', name: 'STATE.json', status: 'live', title: 'Root state',
-				what: 'The workspace dashboard in data form. Its "next" list holds every decision that is waiting for me, grouped by domain.',
-				writer: 'Root session', reader: 'Me, dashboard sync', when: 'Every close' },
-			{ id: 'rinbox', name: 'INBOX.md', status: 'live', title: 'Root inbox',
-				what: 'Where domain agents leave messages for root or for me: finished work, questions, things another domain needs. Root marks each one reconciled.',
-				writer: 'Domain agents (append), root (reconcile)', reader: 'Root session', when: 'At each domain close' },
+				what: 'Where the whole workspace stands. Its "next" field holds the decisions waiting for me. For any single project the domain\'s own state file wins if the two disagree.',
+				writer: 'Root session', reader: 'Me, dashboard sync', when: 'Every root close' },
+			{ id: 'rinbox', name: 'INBOX.md', status: 'live', title: 'Shared inbox',
+				what: 'Notes to root, to me or to a domain. Every session checks it at open. A note is information, not an instruction: an agent shows it to me and acts only when I say so. The addressee closes it by adding where it went; entries are never deleted.',
+				writer: 'Me and any agent (append)', reader: 'Every session at open', when: 'Milestones, reminders, outside decisions' },
 			{ id: 'rjournal', name: 'JOURNAL.md', status: 'live', title: 'Root journal',
-				what: 'Append-only log of what the root session did: dispatches, closes, archived locks, refreshed baselines.',
-				writer: 'Root session', reader: 'Me, drift check', when: 'Every session' },
-			{ id: 'dash', name: 'dashboard', status: 'live', title: 'Dashboard',
-				what: 'Generated view of all domains: what is in progress, what waits on me, open inbox entries. Never edited by hand.',
-				writer: 'Dashboard sync', reader: 'Me', when: 'After every close' },
+				what: 'Append-only log of what root sessions did: briefs sent, reviews, approvals carried out.',
+				writer: 'Root session (append only)', reader: 'Me, later sessions', when: 'Every root close' },
+			{ id: 'dash', name: 'dashboard.html', status: 'live', title: 'Dashboard',
+				what: 'One view of all domains: status, what waits on me, open inbox entries. The data behind it is generated, never typed in.',
+				writer: 'Dashboard sync', reader: 'Me', when: 'After each sync' },
 			{ id: 'd01', name: '01_Research/', dir: true, open: true, status: 'live', title: 'A domain (example: research)',
-				what: 'Each numbered folder is a domain with its own agent and its own copy of the governance files. The agent works only inside its domain. The files below are the same in every domain.',
+				what: 'Each numbered folder is a domain with its own agent role and its own copy of the governance files. The agent works only inside its domain. The files below are the same in every domain.',
 				writer: 'Its domain agent', reader: 'Root session', when: 'Always present',
 				children: [
-					{ id: 'context', name: 'CLAUDE.md', status: 'live', pinned: true, title: 'Rules file (hash-pinned)',
-						what: 'The domain\'s instructions: scope, conventions, what needs my yes. Its hash is pinned, so any edit shows up at the next handshake. Agents may only propose changes in a separate file; I review and root re-pins the hash.',
-						writer: 'Me (agents propose)', reader: 'Domain agent at every open', when: 'Rarely' },
+					{ id: 'context', name: '.context.md', status: 'live', pinned: true, title: 'Role and rules file (hash-pinned)',
+						what: 'The domain\'s role, focus, limits and local rules. Its SHA-256 hash is pinned, so an edit shows up in the next Sentinel Scan. Agents write changes to a proposed_ copy; after I approve, the file is replaced and root pins the new hash.',
+						writer: 'Agents propose, I approve', reader: 'Domain agent at every open', when: 'Rarely' },
 					{ id: 'dstate', name: 'STATE.json', status: 'live', title: 'Domain state',
-						what: 'Machine-readable status: current task, blockers, and a "next" field the following session starts from.',
-						writer: 'Domain agent', reader: 'Root, dashboard sync', when: 'Every close' },
+						what: 'Machine-readable status: phase, health, last action, blockers, and the "next" field the following session starts from. Agents patch single fields and never rewrite the file.',
+						writer: 'Domain agent (patch only)', reader: 'Root, dashboard sync', when: 'Every close' },
 					{ id: 'djournal', name: 'JOURNAL.md', status: 'live', title: 'Domain journal',
-						what: 'Append-only record of every session: what changed, which files, why. The drift check uses it to tell recorded changes from unrecorded ones.',
-						writer: 'Domain agent (append only)', reader: 'Root, drift check, me', when: 'Every close' },
+						what: 'Append-only record of every session: what changed, what was tested, what is left. When the drift check finds a change, this is where a person or an agent looks for the reason.',
+						writer: 'Domain agent (append only)', reader: 'Root, later sessions, me', when: 'Every close' },
 					{ id: 'status', name: 'PROJECT_STATUS.md', status: 'live', title: 'Project status',
-						what: 'The plain-English version of STATE.json: where the project is and what is next, written for a person.',
-						writer: 'Domain agent', reader: 'Me, other agents', when: 'When something meaningful changes' },
-					{ id: 'manifest', name: '_manifest.md', status: 'live', title: 'Manifest',
-						what: 'Lists the files an agent generated and what generated them, so generated output is never mistaken for hand-written work.',
-						writer: 'Domain agent', reader: 'Drift check, me', when: 'When output is generated' },
+						what: 'The plain-English version of the state file: where the work is and what is next, written for a person.',
+						writer: 'Domain agent', reader: 'Me, root, dashboard sync', when: 'Every close' },
+					{ id: 'staged', name: 'proposed_* / patch_*', status: 'live', title: 'Staged changes',
+						what: 'Agents do not overwrite active files without my approval. They write the new version next to the old one under one of these prefixes, and I review it before it is merged.',
+						writer: 'Domain agent', reader: 'Me', when: 'Before a change to an active file' },
 					{ id: 'lock', name: '.session_lock', status: 'live', title: 'Session lock',
-						what: 'Exists only while a session is working here. It names the session and the time it started. A second agent that finds it stops. A lock left by a crashed session is archived by root, never deleted.',
-						writer: 'Domain agent (take and release)', reader: 'Every agent at open', when: 'Open to close' },
-					{ id: 'baseline', name: '.drift_baseline', status: 'live', title: 'Drift baseline',
-						what: 'Hashes of every file in the domain as of the last reviewed close. The drift check compares against it.',
-						writer: 'Drift check, run by root after review', reader: 'Drift check', when: 'Refreshed at close' },
-					{ id: 'projects', name: 'Drafts/<project>/', dir: true, status: 'live', title: 'Nested project',
-						what: 'A big project inside a domain can carry its own journal, lock and baseline. Baselines nest: project, then domain, then root.',
+						what: 'Written before a session changes its first file, with the start time, the agent and the task. Deleted as the very last step of the close. If a new session finds one, the last session did not finish: the agent asks me what happened before it writes anything.',
+						writer: 'Domain agent (take and clear)', reader: 'Every agent at open', when: 'First change to end of close' },
+					{ id: 'baseline', name: '.manifest_baseline.json', status: 'live', title: 'Drift baseline',
+						what: 'Every file in the folder and its last-modified time, as of the last clean close. The drift check compares against it. Only the script writes it.',
+						writer: 'Drift script, run by the closing session', reader: 'Drift script', when: 'Refreshed at every close' },
+					{ id: 'projects', name: '<project>/', dir: true, status: 'live', title: 'Nested project',
+						what: 'A big project inside a domain can carry its own rules, state, journal, lock and baseline. An agent opened there follows that folder\'s files.',
 						writer: 'Domain agent', reader: 'Root', when: 'As needed' },
 					{ id: 'darchive', name: '_archive/', dir: true, status: 'live', title: 'Archive',
-						what: 'Where stale locks, superseded files and old outputs go, in dated folders, with a journal line saying why. Nothing in the workspace is deleted outright.',
+						what: 'Where replaced files and finished proposals go, in dated folders. Archiving is the default. Deleting needs my approval.',
 						writer: 'Domain agent or root', reader: 'Me', when: 'During cleanups' }
 				] },
-			{ id: 'd02', name: '02_Projects/', dir: true, status: 'live', title: 'Domain: projects',
-				what: 'Builds and hackathon work. Same governance files as the research domain, its own agent.', writer: 'Its domain agent', reader: 'Root session', when: 'Always present' },
-			{ id: 'd06', name: '06_Client_Work/', dir: true, status: 'live', title: 'Domain: client work',
-				what: 'Consulting and advisory work. Same files, its own agent. Client material never leaves this domain.', writer: 'Its domain agent', reader: 'Root session', when: 'Always present' },
-			{ id: 'd07', name: '07_Job_Pipeline/', dir: true, status: 'live', title: 'Domain: job pipeline',
-				what: 'Resume adaptation and applications. Same files, its own agent.', writer: 'Its domain agent', reader: 'Root session', when: 'Always present' }
+			{ id: 'others', name: '0N_<domain>/', dir: true, status: 'live', title: 'The other domains',
+				what: 'Projects, GitHub repositories and the rest follow the same pattern: same governance files, a different role, its own agent.', writer: 'Its domain agent', reader: 'Root session', when: 'Always present' }
 		]
 	};
 
 	var STEPS = [
-		{ n: 1, short: 'Brief', who: 'Me + chat',
-			title: 'Think it through, then write a brief',
-			body: 'Ideas get worked out in a chat first. The result is a short task brief: the goal, which domain and files it may touch, and what to report back.',
-			reads: [], writes: [],
-			guard: 'The brief says what needs my yes. An agent never widens its own scope.' },
-		{ n: 2, short: 'Dispatch', who: 'Root session',
-			title: 'Root picks it up and dispatches',
-			body: 'The root session reads its state and inbox, picks the domain, and starts that domain\'s agent in its own terminal with the brief. It logs the dispatch.',
+		{ n: 1, short: 'Brief', who: 'Me + root',
+			title: 'Start from a brief',
+			body: 'I open a domain myself, or root writes a short brief for it: the domain, where it stands, what to do, and what needs my yes.',
 			reads: ['rstate', 'rinbox'], writes: ['rjournal'],
-			guard: 'One agent per domain at a time. Root does not do domain work itself.' },
-		{ n: 3, short: 'Handshake', who: 'Domain agent',
-			title: 'Handshake: open the session',
-			body: 'The domain agent reads its rules file and checks the hash against the pinned value, reads STATE.json and the project status, runs a drift check on its domain, and only then takes the lock.',
-			reads: ['context', 'dstate', 'status', 'baseline', 'driftps'], writes: ['lock'],
-			guard: 'If the rules hash is wrong, drift is found, or a lock already exists, the agent stops and reports to root instead of working.' },
+			guard: 'Root hands work over. It does not do domain work itself.' },
+		{ n: 2, short: 'Handshake', who: 'Domain agent',
+			title: 'Handshake: load and check',
+			body: 'The agent reads its role file, its state file and the shared rules. Then it runs the drift check, looks for a leftover lock and checks the inbox. It opens with a status block that shows all of this.',
+			reads: ['context', 'dstate', 'rules', 'driftps', 'baseline', 'lock', 'rinbox'], writes: [],
+			guard: 'Unexplained drift or a leftover lock is shown to me with a question. The agent does not guess the reason.' },
+		{ n: 3, short: 'Plan', who: 'Domain agent + me',
+			title: 'Plan first, then my approval',
+			body: 'The agent states what it will do, with benefits, drawbacks, cost and security impact. I approve, change or stop it.',
+			reads: ['rules', 'dstate'], writes: [],
+			guard: 'Nothing is written or changed before I approve.' },
 		{ n: 4, short: 'Work', who: 'Domain agent',
-			title: 'Do the work, inside the domain',
-			body: 'The agent edits only inside its own domain. Anything it generates goes in the manifest. A change it wants to the rules goes in a proposal file, not the rules file.',
-			reads: ['context'], writes: ['manifest', 'projects'],
-			guard: 'No push, publish, send or payment. Those are staged and wait for my yes.' },
+			title: 'Take the lock and do the work',
+			body: 'The agent writes the lock before its first change and works only inside its own domain. Changes to active files are staged as proposed_ or patch_ copies, or on a local git branch.',
+			reads: ['context'], writes: ['lock', 'staged', 'projects'],
+			guard: 'No push, publish, send or payment without my yes in the session.' },
 		{ n: 5, short: 'Record', who: 'Domain agent',
-			title: 'Record and close',
-			body: 'The close checklist: append a journal entry, update STATE.json and its "next" field, update the project status and manifest, leave a summary in the root inbox, then release the lock.',
-			reads: [], writes: ['djournal', 'dstate', 'status', 'manifest', 'rinbox', 'lock'],
-			guard: 'Work that is not in the journal counts as drift at the next check.' },
-		{ n: 6, short: 'Review', who: 'Root + me',
+			title: 'Write it down',
+			body: 'The agent patches the state file, adds one journal entry and updates the project status. If something root tracks was finished or moved, it also leaves a note for root in the inbox.',
+			reads: [], writes: ['dstate', 'djournal', 'status', 'rinbox'],
+			guard: 'Journals are append-only. Earlier entries are never edited.' },
+		{ n: 6, short: 'Close', who: 'Domain agent',
+			title: 'Refresh the baseline, clear the lock',
+			body: 'The agent refreshes the baseline of every folder it touched, so its own explained changes do not show as drift next time. Clearing the lock comes last, which is what makes an interrupted session visible.',
+			reads: ['driftps'], writes: ['baseline', 'lock'],
+			guard: 'If drift was found and nobody explained it, the baseline is not refreshed and the flag stays up.' },
+		{ n: 7, short: 'Review', who: 'Root + me',
 			title: 'Root reviews, I decide',
-			body: 'Root reconciles the inbox, looks for stale locks and archives them, and moves anything that needs a decision into its own STATE.json "next" list. I answer those in a session.',
-			reads: ['rinbox', 'dstate', 'lock'], writes: ['rstate', 'rjournal', 'darchive'],
-			guard: 'Human gate: nothing leaves the workspace until I say yes.' },
-		{ n: 7, short: 'Baseline', who: 'Engine, run by root',
-			title: 'Refresh baselines, sync the dashboard',
-			body: 'Root refreshes the baselines from the inside out (project, domain, root), runs one final check at the top to confirm no drift is left, and syncs the dashboard.',
-			reads: ['driftps', 'djournal'], writes: ['baseline', 'dash'],
-			guard: 'A baseline is only refreshed after the changes behind it were reviewed.' }
+			body: 'Root folds the notes addressed to it into its own state, closes them, checks its copy of deadlines against the domains, and syncs the dashboard. What is waiting for me is in its "next" field.',
+			reads: ['rinbox', 'dstate', 'syncps', 'auditps'], writes: ['rstate', 'rjournal', 'rinbox', 'dash'],
+			guard: 'Human gate: nothing leaves the workspace until I say yes.' }
 	];
 
-	// Access per role: w = writes, p = proposes only, r = reads, x = must not touch.
+	// Access per role: w = writes, p = proposes only, r = reads, x = not used.
 	var ROLES = [
-		{ id: 'me', label: 'Me', note: 'I own the rules and every decision that leaves the workspace. I mostly read; my writing is answering the "next" list and approving rule changes.' },
-		{ id: 'root', label: 'Root session', note: 'Root coordinates. It writes only root files, reconciles the inbox, archives stale locks and refreshes baselines after review. It does not do domain work.' },
-		{ id: 'domain', label: 'Domain agent', note: 'A domain agent writes freely inside its own domain, appends to its journal and the root inbox, and can only propose rule changes.' },
-		{ id: 'engine', label: 'Engine scripts', note: 'The scripts never decide anything. They hash, compare and render, and they only write baselines and the dashboard.' }
+		{ id: 'me', label: 'Me', note: 'I approve plans, rule changes and everything that leaves the workspace. I mostly read; my writing is answers and inbox notes.' },
+		{ id: 'root', label: 'Root session', note: 'Root coordinates. It keeps the root files, closes the inbox notes addressed to it and pins rule hashes I approved. It does not do domain work.' },
+		{ id: 'domain', label: 'Domain agent', note: 'After I approve its plan, a domain agent works inside its own domain, keeps that domain\'s records and closes its own session. It can only propose rule changes.' },
+		{ id: 'engine', label: 'Engine scripts', note: 'The scripts decide nothing. They list, compare and render. They write only baselines, pinned hashes and dashboard data.' }
 	];
 
 	var GOV = [
-		{ file: 'CLAUDE.md (rules)', q: 'What are the rules here?',
-			me: ['w', 'Approves every change'], root: ['p', 'Re-pins the hash after I approve'], domain: ['p', 'Proposal file only'], engine: ['r', 'Checks the pinned hash'] },
+		{ file: 'Main Rules.md', q: 'How does every agent behave?',
+			me: ['w', 'Approves every change'], root: ['p', 'Merges after I approve'], domain: ['r', 'At every open'], engine: ['x', ''] },
+		{ file: '.context.md', q: 'What is this domain\'s role, and its limits?',
+			me: ['w', 'Approves every change'], root: ['p', 'Pins the new hash after I approve'], domain: ['p', 'proposed_ copy only'], engine: ['r', 'Compares it with the pinned hash'] },
 		{ file: 'STATE.json', q: 'Where are we, and what is next?',
-			me: ['r', 'Answers the "next" list'], root: ['w', 'Root state; reads domain states'], domain: ['w', 'Own domain only'], engine: ['r', 'Feeds the dashboard'] },
+			me: ['r', 'Answers the "next" field'], root: ['w', 'Root state; reads domain states'], domain: ['w', 'Own domain, patch only'], engine: ['r', 'Feeds the dashboard'] },
 		{ file: 'JOURNAL.md', q: 'What happened, and which session did it?',
-			me: ['r', ''], root: ['w', 'Append only'], domain: ['w', 'Append only, own domain'], engine: ['r', 'Matches changes to sessions'] },
-		{ file: 'PROJECT_STATUS.md', q: 'Where does the project stand, in plain words?',
-			me: ['r', ''], root: ['r', ''], domain: ['w', 'Own domain'], engine: ['x', ''] },
-		{ file: 'INBOX.md', q: 'What do domains need from root or from me?',
-			me: ['r', ''], root: ['w', 'Marks entries reconciled'], domain: ['w', 'Appends a message'], engine: ['r', 'Counts open entries'] },
-		{ file: '.session_lock', q: 'Who is working here right now?',
-			me: ['r', ''], root: ['w', 'Archives stale locks'], domain: ['w', 'Takes and releases its own'], engine: ['x', ''] },
-		{ file: '_manifest.md', q: 'Which files were generated, and by what?',
-			me: ['r', ''], root: ['r', ''], domain: ['w', 'Own domain'], engine: ['r', ''] },
-		{ file: '.drift_baseline', q: 'What did this folder look like when last reviewed?',
-			me: ['r', ''], root: ['w', 'Refreshes after review'], domain: ['r', 'Runs the check, never refreshes'], engine: ['w', 'Computes the hashes'] },
-		{ file: 'dashboard', q: 'What is the state of everything, at a glance?',
+			me: ['r', ''], root: ['w', 'Root journal, append only'], domain: ['w', 'Own domain, append only'], engine: ['r', 'Checks that it exists, not what it says'] },
+		{ file: 'PROJECT_STATUS.md', q: 'Where does the work stand, in plain words?',
+			me: ['r', ''], root: ['r', ''], domain: ['w', 'Own domain, every close'], engine: ['r', 'Feeds the dashboard'] },
+		{ file: 'INBOX.md', q: 'What should root, a domain or I know?',
+			me: ['w', 'Adds notes'], root: ['w', 'Adds notes, closes its own'], domain: ['w', 'Adds notes, closes its own'], engine: ['r', 'Lists open entries'] },
+		{ file: '.session_lock', q: 'Did the last session here finish?',
+			me: ['r', 'Explains a leftover one'], root: ['w', 'Its own'], domain: ['w', 'Its own'], engine: ['r', 'Can report it, never clears it'] },
+		{ file: '.manifest_baseline.json', q: 'What did this folder look like at the last clean close?',
+			me: ['r', ''], root: ['w', 'Through the script, for folders it touched'], domain: ['w', 'Through the script, for folders it touched'], engine: ['w', 'Records files and times'] },
+		{ file: 'dashboard data', q: 'What is the state of everything, at a glance?',
 			me: ['r', ''], root: ['r', 'Runs the sync'], domain: ['x', ''], engine: ['w', 'Generated'] }
 	];
 
-	var ACCESS_LABEL = { w: 'Writes', p: 'Proposes', r: 'Reads', x: 'No access' };
+	var ACCESS_LABEL = { w: 'Writes', p: 'Proposes', r: 'Reads', x: 'Not used' };
 
 	// ---- Drift model (pure, testable) ----------------------------------------------------
-	function hash(text) {
-		// FNV-1a, 32-bit, shown as 8 hex characters. Stands in for SHA-256 in the demo.
-		var h = 0x811c9dc5;
-		for (var i = 0; i < text.length; i++) {
-			h ^= text.charCodeAt(i);
-			h = Math.imul(h, 0x01000193) >>> 0;
-		}
-		return ('0000000' + h.toString(16)).slice(-8);
+	// Like the real script: a file is a path and a last-modified time. Contents are never read.
+	var RULES_FILE = '.context.md';
+
+	function clock(minutes) {
+		var h = Math.floor(minutes / 60) % 24, m = minutes % 60;
+		return (h < 10 ? '0' : '') + h + ':' + (m < 10 ? '0' : '') + m;
 	}
 
 	function initialFiles() {
-		return {
-			'CLAUDE.md': 'rules v3',
-			'STATE.json': '{"next":["draft section 2"]}',
-			'JOURNAL.md': 'session 41: outline',
-			'drafts/section2.md': 'outline only',
-			'scripts/score.py': 'def score(): pass',
-			'notes/old_ideas.md': 'parked ideas'
-		};
+		return { '.context.md': 485, 'STATE.json': 552, 'JOURNAL.md': 552, 'drafts/section2.md': 547, 'scripts/score.py': 530, 'notes/old_ideas.md': 498 };
 	}
 
 	function snapshot(files) {
 		var out = {};
-		Object.keys(files).forEach(function (k) { out[k] = hash(files[k]); });
+		Object.keys(files).forEach(function (k) { out[k] = files[k]; });
 		return out;
 	}
 
-	function diff(baseline, files, ledger) {
-		var now = snapshot(files);
+	function diff(baseline, files) {
 		var changes = [];
-		Object.keys(now).forEach(function (k) {
+		Object.keys(files).forEach(function (k) {
 			if (!(k in baseline)) changes.push({ file: k, kind: 'added' });
-			else if (baseline[k] !== now[k]) changes.push({ file: k, kind: 'modified' });
+			else if (baseline[k] !== files[k]) changes.push({ file: k, kind: 'modified' });
 		});
 		Object.keys(baseline).forEach(function (k) {
-			if (!(k in now)) changes.push({ file: k, kind: 'removed' });
-		});
-		changes.forEach(function (c) {
-			c.recorded = ledger.some(function (l) { return l.file === c.file; });
-			c.pinned = c.file === 'CLAUDE.md';
+			if (!(k in files)) changes.push({ file: k, kind: 'removed' });
 		});
 		changes.sort(function (a, b) { return a.file < b.file ? -1 : 1; });
 		return changes;
 	}
 
-	var api = { TREE: TREE, STEPS: STEPS, ROLES: ROLES, GOV: GOV, hash: hash, initialFiles: initialFiles, snapshot: snapshot, diff: diff };
+	// A session edits a draft, writes its records and closes. It refreshes the baseline only if
+	// there was no unexplained drift when it opened. Changes files; returns the baseline to keep.
+	function closeSession(baseline, files, time) {
+		var clean = diff(baseline, files).length === 0;
+		files['drafts/section2.md'] = time;
+		files['STATE.json'] = time + 1;
+		files['JOURNAL.md'] = time + 1;
+		return { refreshed: clean, baseline: clean ? snapshot(files) : baseline };
+	}
+
+	var api = { TREE: TREE, STEPS: STEPS, ROLES: ROLES, GOV: GOV, clock: clock, initialFiles: initialFiles, snapshot: snapshot, diff: diff, closeSession: closeSession };
 	if (typeof module !== 'undefined' && module.exports) { module.exports = api; }
 	if (typeof document === 'undefined') { return; }
 
@@ -292,7 +287,7 @@
 	});
 
 	function fileChips(ids) {
-		if (!ids.length) return el('span', { cls: 'muted', text: 'Nothing in the workspace yet' });
+		if (!ids.length) return el('span', { cls: 'muted', text: 'Nothing' });
 		return el('div', { cls: 'chips' }, ids.map(function (id) {
 			var n = index[id];
 			var c = el('button', { type: 'button', cls: 'chip', text: n.name, title: 'Show ' + n.name + ' in the skeleton' });
@@ -355,58 +350,64 @@
 	selectRole('domain');
 
 	// Drift simulator
-	var files, baseline, ledger, lastReport, counter;
+	var files, baseline, journal, lastReport, now, added;
 	var filesEl = document.getElementById('sim-files');
 	var ledgerEl = document.getElementById('sim-ledger');
 	var reportEl = document.getElementById('sim-report');
 	var refreshBtn = document.getElementById('btn-refresh');
 
+	function say(cls, text) { reportEl.appendChild(el('span', { cls: 'row ' + cls, text: text })); }
+
 	function reset() {
 		files = initialFiles();
 		baseline = snapshot(files);
-		ledger = [];
+		journal = [];
 		lastReport = null;
-		counter = 0;
+		now = 600;
+		added = 0;
 		refreshBtn.disabled = true;
 		reportEl.innerHTML = '';
-		reportEl.appendChild(el('span', { cls: 'row muted', text: 'Baseline saved at the last reviewed close. Make a change, then run the check.' }));
+		say('muted', 'Baseline saved at the last clean close. Make a change, then run the check.');
 		renderSim();
 	}
 
 	function renderSim() {
-		var now = snapshot(files);
 		filesEl.innerHTML = '';
 		Object.keys(files).sort().forEach(function (k) {
-			var changed = baseline[k] !== now[k];
-			filesEl.appendChild(el('li', { cls: (changed ? 'changed' : '') + (k === 'CLAUDE.md' ? ' pinned' : '') }, [
-				el('span', { text: k }), el('span', { cls: 'h', text: now[k] })
+			filesEl.appendChild(el('li', { cls: (baseline[k] !== files[k] ? 'changed' : '') + (k === RULES_FILE ? ' pinned' : '') }, [
+				el('span', { text: k }), el('span', { cls: 'h', text: clock(files[k]) })
 			]));
 		});
 		ledgerEl.innerHTML = '';
-		if (!ledger.length) ledgerEl.appendChild(el('li', { cls: 'empty', text: 'No entries since the baseline' }));
-		ledger.forEach(function (l) { ledgerEl.appendChild(el('li', { text: l.text })); });
+		if (!journal.length) ledgerEl.appendChild(el('li', { cls: 'empty', text: 'No new entries' }));
+		journal.forEach(function (t) { ledgerEl.appendChild(el('li', { text: t })); });
 	}
 
 	function act(kind) {
-		counter += 1;
-		if (kind === 'logged') {
-			files['drafts/section2.md'] = 'draft v' + counter;
-			ledger.push({ file: 'drafts/section2.md', text: 'd01: edited drafts/section2.md (draft v' + counter + ')' });
-		} else if (kind === 'unlogged') {
-			files['scripts/score.py'] = 'def score(): return ' + counter;
+		if (kind === 'check') return runCheck();
+		if (kind === 'refresh') return refresh();
+		if (kind === 'reset') return reset();
+		now += 7;
+		reportEl.innerHTML = '';
+		say('muted', 'Something changed. Run the check to see what it finds.');
+		if (kind === 'session') {
+			var s = closeSession(baseline, files, now);
+			baseline = s.baseline;
+			journal.push(clock(now + 1) + ' edited drafts/section2.md');
+			reportEl.innerHTML = '';
+			if (s.refreshed) say('ok', 'Session closed: journal written, baseline refreshed.');
+			else say('warn', 'Session closed, but it found drift nobody has explained. The baseline was not refreshed, so its own files show up too.');
+		} else if (kind === 'edit') {
+			files['scripts/score.py'] = now;
 		} else if (kind === 'added') {
-			files['tmp_export_' + counter + '.csv'] = 'rows ' + counter;
+			added += 1;
+			files['export_' + added + '.csv'] = now;
 		} else if (kind === 'removed') {
-			var victim = Object.keys(files).filter(function (k) { return k.indexOf('notes/') === 0; })[0] || Object.keys(files).filter(function (k) { return k.indexOf('tmp_export') === 0; })[0];
+			var victim = Object.keys(files).filter(function (k) { return /^(notes\/|export_)/.test(k); })[0];
 			if (victim) delete files[victim];
-		} else if (kind === 'pinned') {
-			files['CLAUDE.md'] = 'rules v3 + edit ' + counter;
-		} else if (kind === 'check') {
-			return runCheck();
-		} else if (kind === 'refresh') {
-			return refresh();
-		} else if (kind === 'reset') {
-			return reset();
+			else { reportEl.innerHTML = ''; say('muted', 'No spare file left to delete in this demo.'); }
+		} else if (kind === 'rules') {
+			files[RULES_FILE] = now;
 		}
 		lastReport = null;
 		refreshBtn.disabled = true;
@@ -414,36 +415,31 @@
 	}
 
 	function runCheck() {
-		var changes = diff(baseline, files, ledger);
+		var changes = diff(baseline, files);
 		reportEl.innerHTML = '';
 		lastReport = changes;
+		refreshBtn.disabled = !changes.length;
 		if (!changes.length) {
-			reportEl.appendChild(el('span', { cls: 'row ok', text: 'No drift. The workspace matches the baseline.' }));
-			refreshBtn.disabled = true;
+			say('ok', 'No drift detected.');
 			return;
 		}
-		var untracked = 0;
-		changes.forEach(function (c) {
-			var label = c.kind.toUpperCase() + '  ' + c.file + '  ';
-			var cls, note;
-			if (c.pinned) { cls = 'warn'; note = 'pinned rules file changed: needs my review'; untracked += 1; }
-			else if (c.recorded) { cls = 'ok'; note = 'recorded by a session'; }
-			else { cls = 'bad'; note = 'UNTRACKED by any agent session'; untracked += 1; }
-			reportEl.appendChild(el('span', { cls: 'row ' + cls, text: label + '→ ' + note }));
-		});
-		reportEl.appendChild(el('span', { cls: 'row muted', text: changes.length + ' change(s), ' + untracked + ' need review before the baseline can be refreshed.' }));
-		refreshBtn.disabled = false;
+		changes.forEach(function (c) { say(c.kind === 'removed' ? 'bad' : 'warn', c.kind.toUpperCase() + '  ' + c.file); });
+		say('muted', changes.length + ' change(s) since the baseline. The script can\'t say who or why, so the agent lists them and asks me.');
+		if (changes.some(function (c) { return c.file === RULES_FILE; })) {
+			say('warn', 'The rules file is also hash-pinned: the next Sentinel Scan at root raises its own alert.');
+		}
 	}
 
 	function refresh() {
 		if (!lastReport) return;
-		baseline = snapshot(files);
 		var n = lastReport.length;
-		ledger = [];
+		baseline = snapshot(files);
+		now += 1;
+		journal.push(clock(now) + ' ' + n + ' change(s) explained');
 		lastReport = null;
 		refreshBtn.disabled = true;
 		reportEl.innerHTML = '';
-		reportEl.appendChild(el('span', { cls: 'row ok', text: 'Reviewed ' + n + ' change(s). Baseline refreshed and logged in the root journal.' }));
+		say('ok', n + ' change(s) explained and written down. Baseline refreshed.');
 		renderSim();
 	}
 

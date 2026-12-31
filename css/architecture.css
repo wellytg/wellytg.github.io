@@ -131,7 +131,7 @@ code { font-family: var(--f-mono); background: var(--panel-2); color: var(--ink)
 .sim-cols { display: grid; grid-template-columns: 1.2fr 1fr; gap: 14px; }
 .files, .ledger { list-style: none; padding: 0; margin: 0 0 10px; font: 12.5px/1.6 var(--f-mono); }
 .files li { display: flex; justify-content: space-between; gap: 10px; padding: 2px 6px; border-left: 2px solid transparent; }
-.files li .h { color: var(--mute); }
+.files li .h { color: var(--mute); margin-left: auto; }
 .files li.changed { border-left-color: var(--sapphire); color: var(--ink); }
 .files li.pinned::after { content: "pinned"; font-size: 10px; color: #E7B04B; margin-left: 6px; }
 .ledger li { color: var(--ink-2); padding: 2px 0; }
