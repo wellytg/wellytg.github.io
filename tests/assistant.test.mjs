@@ -52,7 +52,7 @@ const supported = [
 	{ q: 'What languages does he speak?', topic: 'spoken', expect: ['English', 'Shona'] },
 	{ q: 'What cloud experience does he have?', topic: 'cloud', expect: ['Cloudflare Workers', 'AWS Academy Cloud Foundations'] },
 	{ q: 'What does he do at The University of Tulsa?', topic: 'tu', expect: ['TU Cyber Fellow', 'SOC Research Externship'] },
-	{ q: 'Who is Wellington?', topic: 'about', expect: ['PhD in Cyber Studies'] },
+	{ q: 'Who is Wellington?', topic: 'about', expect: ['cybersecurity researcher and PhD candidate in Cyber Studies'] },
 	{ q: 'Is he certified?', topic: 'certifications', expect: ['ISC2 Certified in Cybersecurity (CC)'] },
 	{ q: 'When does he graduate?', topic: 'availability', expect: ['May 2027'] },
 	// Location (Will, 2026-11-10: answer as Tulsa, OK)
@@ -318,6 +318,14 @@ check('no security tool is named inside University of Tulsa role text', () => {
 	const jobs = html.split('<div class="experience-item">').slice(1).filter((b) => b.includes('The University of Tulsa'));
 	assert.ok(about && jobs.length >= 3, 'About or University of Tulsa roles not found');
 	for (const block of [about[0], ...jobs.map((b) => b.split('</ul>')[0])]) assert.ok(!tool.test(block), block);
+});
+
+// Register resume_notes.no_present_tense_soc_analyst: the SOC Analyst role ran May to Aug 2025.
+check('SOC Analyst is never used as a current title', () => {
+	const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+	const heads = [html.match(/<title>.*?<\/title>/s), html.match(/<p class="kicker">.*?<\/p>/s), html.match(/name="description"\s+content="[^"]*"/s)];
+	for (const h of heads) assert.ok(h && !/soc analyst/i.test(h[0]), h ? h[0] : 'title, headline or description not found');
+	for (const t of allFactText) assert.ok(!/\bis (?:currently )?an? soc analyst|soc analyst \|/i.test(t), t);
 });
 
 check('site HTML uses the final hackathon wording only', () => {

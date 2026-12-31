@@ -70,9 +70,9 @@
 			keys: [['who', 2], ['about', 1], ['background', 2], ['summary', 2], ['overview', 2], ['introduce', 2], ['profile', 2], ['candidate', 1]],
 			examples: ['who is wellington', 'tell me about wellington', 'give me a quick summary of his background', 'introduce him'],
 			say: [
-				'Wellington Gwavava is a SOC analyst and detection engineer completing a PhD in Cyber Studies at The University of Tulsa (expected May 2027). He deployed a full logging and detection stack in a live university SOC, and he builds agentic AI systems for security work. His working pattern: build the system, observe what it actually does, optimize for desired outcomes.',
+				'Wellington Gwavava is a cybersecurity researcher and PhD candidate in Cyber Studies at The University of Tulsa (expected May 2027). He deployed a full logging and detection stack in a live university SOC, and he builds agentic AI systems for security work. His working pattern: build the system, observe what it actually does, optimize for desired outcomes.',
 				'In short: SOC operations, detection engineering and AI security research. He has hands-on SOC experience at The University of Tulsa, three peer-reviewed papers on SOC goals and metrics, and a habit of building tools, from a multi-model LLM research pipeline to a multi-agent app shipped in 24 hours at Hacklahoma 2026. Before Tulsa he spent 2012 - 2023 at Harare Institute of Technology, ending as Acting Department Chairperson.',
-				'His headline is SOC Analyst | Detection Engineer | AI Security Researcher | PhD Candidate, Cyber Studies. The through-line is measurement: he builds a system, observes what it actually does, and optimizes for the outcome the organization wants, whether that is a SIEM deployment, a research metric or an AI agent.'
+				'His headline is Security Operations | Detection Engineering | Applied Cybersecurity Research. The through-line is measurement: he builds a system, observes what it actually does, and optimizes for the outcome the organization wants, whether that is a SIEM deployment, a research metric or an AI agent.'
 			],
 			next: ['What has he deployed?', 'Has he led a team?', 'What is his research about?'],
 			refs: ['resume_notes.approved_headline', 'resume_notes.approved_kicker', 'education:Doctor of Philosophy'] },
