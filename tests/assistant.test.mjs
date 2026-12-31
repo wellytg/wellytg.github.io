@@ -59,12 +59,12 @@ const supported = [
 	{ q: 'Where is he located?', topic: 'location', expect: ['Tulsa, OK'] },
 	{ q: 'Where does Wellington live?', topic: 'location', expect: ['Tulsa, OK'] },
 	// Meta hackathon (Will, 2026-11-11: agreed wording, public repo link)
-	{ q: 'Tell me about Shadowfenced', topic: 'shadowfenced', expect: ['Meta Global AI Developer Hackathon (Indie track), 2026: designed and directed Shadowfenced, a local AI egress guard that blocks secrets and personal data before they reach AI tools and coding agents.', 'github.com/wellytg/meta-hackathon-shadowfenced'] },
+	{ q: 'Tell me about Shadowfenced', topic: 'shadowfenced', expect: ['Meta Global AI Developer Hackathon (Indie track), 2026: developed Shadowfenced, a local AI egress guard that blocks secrets and personal data before they reach AI tools and coding agents.', 'github.com/wellytg/meta-hackathon-shadowfenced'] },
 	{ q: 'What did he build at the Meta hackathon?', topic: 'shadowfenced', expect: ['Shadowfenced'] },
 	{ q: 'What did he build at Hacklahoma?', topic: 'sensei', expect: ['Sensei'] },
 	{ q: 'What projects has he built?', topic: 'projects', expect: ['Shadowfenced', 'Context Forge', 'Sensei'] },
 	// IBM hackathon (Will, 2026-11-11: option A wording verbatim, public repo link)
-	{ q: 'Tell me about Context Forge', topic: 'context-forge', expect: ['IBM TechXchange 2026 Dev Day Hackathon, 2026: designed and directed Context Forge, a role-bounded fleet security agent whose two independent gates stop device updates from escalating privileges.', 'github.com/wellytg/context-forge-hackathon'] },
+	{ q: 'Tell me about Context Forge', topic: 'context-forge', expect: ['IBM TechXchange 2026 Dev Day Hackathon, 2026: developed Context Forge, a role-bounded fleet security agent whose two independent gates stop device updates from escalating privileges.', 'github.com/wellytg/context-forge-hackathon'] },
 	{ q: 'What did he do at the IBM hackathon?', topic: 'context-forge', expect: ['Context Forge'] },
 	{ q: 'What hackathons has he done?', topic: 'projects', expect: ['Shadowfenced', 'Context Forge'] },
 	// Soft skills from resume evidence
@@ -280,20 +280,20 @@ check('hackathon facts state no competition result', () => {
 	for (const t of hackathonText) assert.ok(!/finalist|\bfinals?\b|winner|\bwon\b|runner.?up|\bplaced\b|\bplace\b|\bprize\b|\baward/i.test(t), t);
 });
 
-// Final wording (Will, 2026-11-11 round 2): he designed and directed the build, and
+// Final wording (Will, 2026-11-11; verb "developed" since 2026-12-31), and
 // the product is a local AI egress guard. Checked per sentence or bullet, because
 // shared answers also describe other projects (e.g. Sensei "built in 24 hours").
-check('hackathon wording says designed and directed, never "built" or "covert-egress"', () => {
+check('hackathon wording says developed, never "built" or "covert-egress"', () => {
 	const pieces = allFactText.flatMap((t) => t.split(/\n|(?<=\.)\s+/)).filter((p) => /shadowfenced|meta global ai/i.test(p));
 	assert.ok(pieces.length >= 4, 'hackathon sentences missing');
 	for (const p of pieces) assert.ok(!/\bbuilt\b|\bbuild\b|covert.?egress/i.test(p), p);
-	assert.ok(allFactText.some((t) => t.includes('Meta Global AI Developer Hackathon (Indie track), 2026: designed and directed Shadowfenced, a local AI egress guard that blocks secrets and personal data before they reach AI tools and coding agents.')), 'final line missing');
+	assert.ok(allFactText.some((t) => t.includes('Meta Global AI Developer Hackathon (Indie track), 2026: developed Shadowfenced, a local AI egress guard that blocks secrets and personal data before they reach AI tools and coding agents.')), 'final line missing');
 });
 
-// Context Forge (Will, 2026-11-11, option A; register v2_26 projects[9]): IBM Bob wrote
+// Context Forge (Will, 2026-11-11, option A; "developed" since 2026-12-31; register v2_26 projects[9]): IBM Bob wrote
 // the code, so never built/wrote/coded; no result recorded and no track recorded.
-const CONTEXT_FORGE_LINE = 'IBM TechXchange 2026 Dev Day Hackathon, 2026: designed and directed Context Forge, a role-bounded fleet security agent whose two independent gates stop device updates from escalating privileges.';
-check('Context Forge wording is verbatim, designed and directed, with no build, track or result words', () => {
+const CONTEXT_FORGE_LINE = 'IBM TechXchange 2026 Dev Day Hackathon, 2026: developed Context Forge, a role-bounded fleet security agent whose two independent gates stop device updates from escalating privileges.';
+check('Context Forge wording is verbatim, developed, with no build, track or result words', () => {
 	const pieces = allFactText.flatMap((t) => t.split(/\n|(?<=\.)\s+/)).filter((p) => /context.?forge|techxchange|\bibm\b/i.test(p));
 	assert.ok(pieces.length >= 5, 'Context Forge sentences missing');
 	for (const p of pieces) {
@@ -306,8 +306,10 @@ check('Context Forge wording is verbatim, designed and directed, with no build, 
 
 check('site HTML uses the final hackathon wording only', () => {
 	const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
-	assert.ok(html.includes('designed and directed Shadowfenced, a local AI egress guard'), 'final line missing from index.html');
+	assert.ok(html.includes('developed Shadowfenced, a local AI egress guard'), 'final line missing from index.html');
 	assert.ok(!/built Shadowfenced|covert.?egress|tripwire/i.test(html), 'old wording in index.html');
+	assert.ok(!/designed and directed/i.test(html + allFactText.join(' ')), 'old verb in index.html or the assistant');
+	assert.ok(html.includes('developed ReliefGuard, a disaster relief aid map'), 'ReliefGuard line missing from index.html');
 	assert.ok(html.includes(CONTEXT_FORGE_LINE), 'Context Forge line missing from index.html');
 	const cfBlocks = html.split(/<div class="(?:project|research)-card">/).filter((b) => /context.?forge|techxchange/i.test(b));
 	assert.equal(cfBlocks.length, 2, 'expected a Projects card and a Community card for Context Forge');
