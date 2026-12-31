@@ -9,7 +9,7 @@
  *
  * Grounding: every topic lists `refs` into the canonical skills register
  * (07_Job_Application_Pipeline master_skill_register_v2_26.json, read-only)
- * and is worded from the October 2026 web resume
+ * and is worded from the web resume
  * (assets/Wellington_Gwavava_Resume.pdf) where the resume covers it.
  * `onResume: false` marks topics drawn from the register only. Skill-gap
  * topics (kind "gap") say plainly that the item is on the learning roadmap
@@ -99,7 +99,7 @@
 			examples: ['can i download his resume', 'where is his cv', 'do you have a pdf resume'],
 			say: [
 				'Yes. The full resume is a 2-page PDF: use the Resume (PDF) link below, or the Download Resume button at the top of this page.',
-				'Sure, the Resume (PDF) link below downloads it. It is the same document every answer here is drawn from.'
+				'Sure, the Resume (PDF) link below downloads it. My answers come from his resume and skills record.'
 			],
 			next: ['What is his experience?', 'How can I contact him?'],
 			refs: ['digital_presence.website'] },
@@ -296,7 +296,7 @@
 
 		// Final wording agreed by Will 2026-11-11 (local AI egress guard); verb "developed" since 2026-12-31.
 		// Register ref points at the v2_25 entry name (canonical 2026-11-11; unchanged in v2_26).
-		{ id: 'shadowfenced', kind: 'fact', title: 'Shadowfenced (Meta Global AI Developer Hackathon 2026)', anchor: '#projects', onResume: false,
+		{ id: 'shadowfenced', kind: 'fact', title: 'Shadowfenced (Meta Global AI Developer Hackathon 2026)', anchor: '#projects', onResume: true,
 			keys: [['shadowfenced', 7], ['shadow fenced', 7], ['meta', 5], ['meta hackathon', 7], ['egress', 6], ['covert', 5], ['exfiltration', 4], ['coding agent', 5], ['egress guard', 7], ['personal data', 3], ['indie', 3]],
 			examples: ['tell me about shadowfenced', 'what did he build at the meta hackathon', 'what is his ai agent egress project'],
 			say: [
@@ -308,7 +308,7 @@
 
 		// Wording chosen by Will 2026-11-11 (option A), verb "developed" since 2026-12-31. Register v2_26 projects[9]:
 		// say "developed", never built/wrote/coded; no result or track wording.
-		{ id: 'context-forge', kind: 'fact', title: 'Context Forge (IBM TechXchange 2026 Dev Day Hackathon)', anchor: '#projects', onResume: false,
+		{ id: 'context-forge', kind: 'fact', title: 'Context Forge (IBM TechXchange 2026 Dev Day Hackathon)', anchor: '#projects', onResume: true,
 			keys: [['context forge', 8], ['forge', 5], ['ibm', 6], ['techxchange', 7], ['dev day', 5], ['fleet', 5], ['privilege escalation', 6], ['escalat', 3], ['least privilege', 5], ['role bounded', 6], ['device update', 5]],
 			examples: ['tell me about context forge', 'what did he do at the ibm hackathon', 'what is his fleet security project'],
 			say: [
@@ -338,7 +338,7 @@
 			next: ['What is his research about?', 'What AI skills does he have?'],
 			refs: ['projects:SOC-Job-Task-Analyzer'] },
 
-		{ id: 'digivault', kind: 'fact', title: 'DigiVault', anchor: '#projects', onResume: true,
+		{ id: 'digivault', kind: 'fact', title: 'DigiVault', anchor: '#projects', onResume: false,
 			keys: [['digivault', 7], ['osint', 5], ['breach', 4], ['exposure', 3], ['hurricane', 4]],
 			examples: ['tell me about digivault', 'does he do osint', 'what is his breach analysis project'],
 			say: [
@@ -499,7 +499,7 @@
 			next: ['What programming languages does he know?', 'Does he have Microsoft Sentinel experience?'],
 			refs: ['skill_gaps:SOAR', 'skills.cybersecurity_direct:Security Automation'] },
 
-		{ id: 'gap-splunk', kind: 'not-claimed', title: 'Splunk', anchor: '#skills', onResume: true,
+		{ id: 'gap-splunk', kind: 'not-claimed', title: 'Splunk', anchor: '#skills', onResume: false,
 			keys: [['splunk', 7], ['spl', 5]],
 			examples: ['does he know splunk', 'splunk experience', 'can he write spl'],
 			say: [
@@ -624,7 +624,7 @@
 			examples: ['does he know qualys', 'vulnerability management experience', 'has he used nessus'],
 			say: [
 				'He lists vulnerability management as a core skill, but not a named scanner: Qualys is on his roadmap (Qualys Community Edition). Adjacent tooling: Nmap for scanning and Shodan for external exposure analysis.',
-				'Vulnerability management is on his resume as a skill; named scanners such as Qualys or Nessus are not. Those are planned, building on his Nmap and Shodan work.'
+				'Vulnerability management is in his skills record; named scanners such as Qualys or Nessus are not. Those are planned, building on his Nmap and Shodan work.'
 			],
 			next: ['What network tools does he use?', 'Does he do penetration testing?'],
 			refs: ['skill_gaps:Qualys Vulnerability Management', 'skills.cybersecurity_direct:Vulnerability Management'] },
