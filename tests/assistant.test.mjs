@@ -33,7 +33,7 @@ const supported = [
 	{ q: 'Has Wellington led a team?', topic: 'leadership', expect: ['Acting Department Chairperson', '10 faculty', '3 new degree programs'] },
 	{ q: 'Leadership experience', topic: 'leadership', expect: ['two years (Jul 2021 - Jul 2023)', '10 faculty', 'Industry Advisory Board of 8 experts', 'Secretary, ISC2 Tulsa Metro Chapter'] },
 	{ q: 'Why is Wellington a fit for a detection engineering role?', topic: 'why', expect: ['full logging and detection stack', 'MITRE ATT&CK', 'MITRE D3FEND', 'lateral movement and credential dumping'] },
-	{ q: "What are Wellington's skills in detection engineering?", topic: 'detection', expect: ['Detection engineering and alerting workflows', 'threat hunting', 'MITRE D3FEND', 'Wazuh'] },
+	{ q: "What are Wellington's skills in detection engineering?", topic: 'detection', expect: ['Detection engineering and alerting workflows', 'threat hunting', 'MITRE D3FEND', 'lateral movement'] },
 	{ q: 'What did Wellington do at Harare Institute of Technology?', topic: 'hit', expect: ['Harare Institute of Technology', '18 subjects', '10 faculty', '2 MTech and 15 BTech'] },
 	// Replit 2026-10-30 over-refusals (07 Step 2b) and the Handshake check prompt
 	{ q: 'Has Wellington led a team? Give one example.', topic: 'leadership', expect: ['Acting Department Chairperson', '10 faculty'] },
@@ -46,7 +46,7 @@ const supported = [
 	{ q: 'expereince with wazuh', topic: 'siem', expect: ['Wazuh'] },
 	{ q: 'what has he deployd', topic: 'soc-role', expect: ['logging and detection'] },
 	{ q: 'Tell me about his SOC work', topic: 'soc-role', expect: ['full logging and detection stack in the operational SOC'] },
-	{ q: 'What tools has he used for threat hunting?', topic: 'hunting', expect: ['Threat hunting', 'Wazuh'] },
+	{ q: 'What tools has he used for threat hunting?', topic: 'hunting', expect: ['Threat hunting', 'incident triage'] },
 	{ q: 'Can he code in python?', topic: 'programming', expect: ['Python'] },
 	{ q: 'What programming languages does he know?', topic: 'programming', expect: ['Python', 'TypeScript'] },
 	{ q: 'What languages does he speak?', topic: 'spoken', expect: ['English', 'Shona'] },
@@ -96,7 +96,7 @@ const gaps = [
 	{ q: 'Does he know RAG?', topic: 'gap-rag', adjacent: 'LangChain' },
 	{ q: 'Does he know terraform?', topic: 'gap-iac', adjacent: 'PowerShell' },
 	{ q: 'Does he have cloud security experience?', topic: 'gap-cloudsec', adjacent: 'Cloud Foundations' },
-	{ q: 'Has he done malware analysis?', topic: 'gap-malware', adjacent: 'Wazuh' }
+	{ q: 'Has he done malware analysis?', topic: 'gap-malware', adjacent: 'endpoint alert monitoring' }
 ];
 
 for (const { q, topic, adjacent } of gaps) {
@@ -302,6 +302,22 @@ check('Context Forge wording is verbatim, developed, with no build, track or res
 		assert.ok(!/finalist|\bfinals?\b|winner|\bwon\b|runner.?up|\bplaced\b|\bplace\b|\bprize\b|\baward|139/i.test(p), `result wording: ${p}`);
 	}
 	assert.ok(allFactText.some((t) => t.includes(CONTEXT_FORGE_LINE)), 'chosen line missing');
+});
+
+// Register resume_notes.lme_public_rule (Will, 2026-12-28 and 2026-12-31): tools belong in a
+// separate skills list, never inside University of Tulsa role text. Certifications are exempt:
+// that answer lists a Cribl certificate next to a certificate issued by the university.
+check('no security tool is named inside University of Tulsa role text', () => {
+	const tool = /elastic|\belk\b|wazuh|cribl|sentinelone|varonis|logging made easy|\blme\b/i;
+	const role = /tulsa|\bTU\b|internship|externship|(?:university|operational|live) soc\b|soc (?:work|roles?|analyst)\b|production/i;
+	for (const topic of assistant.topics.filter((t) => t.id !== 'certifications')) {
+		for (const text of topic.say.concat(topic.more ? [topic.more] : [])) assert.ok(!(tool.test(text) && role.test(text)), `${topic.id}: ${text}`);
+	}
+	const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+	const about = html.match(/<div class="about-text">\s*<p>.*?<\/p>/s);
+	const jobs = html.split('<div class="experience-item">').slice(1).filter((b) => b.includes('The University of Tulsa'));
+	assert.ok(about && jobs.length >= 3, 'About or University of Tulsa roles not found');
+	for (const block of [about[0], ...jobs.map((b) => b.split('</ul>')[0])]) assert.ok(!tool.test(block), block);
 });
 
 check('site HTML uses the final hackathon wording only', () => {
