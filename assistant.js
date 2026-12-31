@@ -43,7 +43,7 @@
 	// ---- Shared resume wording ------------------------------------------------
 
 	var WHY_POINTS = [
-		'DEPLOYED: Deployed a full logging and detection stack in a live university SOC, adopted as its operational standard. Set success criteria before deployment, automated repeatable security reporting in Python, and presented quantified findings to the CISO and SOC leadership.',
+		'DEPLOYED: Deployed a full logging and detection stack in a live university SOC. Set success criteria before deployment, automated repeatable security reporting in Python, and presented quantified findings to the CISO and SOC leadership.',
 		'PUBLISHED: Two peer-reviewed papers with Andrew Morin at Pre-ICIS/WISP 2025 and WOSOC 2025 (co-located with NDSS Symposium), and one with Tyler Moore at HICSS-60 (2027). Doctoral research on SOC goal incongruency and goal-metric mapping.',
 		'BUILDS AGENTIC AI SYSTEMS: Built SOC-Job-Task-Analyzer, an agentic LLM research pipeline with greater than 85 percent cross-model agreement across 49 SOC job descriptions and human-in-the-loop validation. Built and deployed Sensei, a multi-agent AI coaching app, in 24 hours as part of a 4-person team at Hacklahoma 2026.'
 	];
@@ -53,7 +53,7 @@
 	var SKILLS_AI = 'AI Security and Agentic Systems: Multi-agent AI architecture (Claude API); local LLM deployment (Ollama, DeepSeek-R1, Llama); LangChain (workshop-level, NVIDIA DLI: LCEL chains, structured outputs, tool-using agents); MCP (Model Context Protocol); LLM-assisted semantic analysis with human-in-the-loop validation; agentic workflow analysis and failure mode characterization; AI feedback loop design; prompt engineering for security use cases; audit trail and state verification design for agentic actions.';
 	var SKILLS_ENGINEERING = 'Engineering and Automation: Python (log ingestion and security reporting automation); TypeScript, JavaScript, React, TanStack Start, Node.js; Cloudflare Workers; Docker; Git; SQL; AWS Cloud; Linux; Windows Server; TCP/IP.';
 
-	var EXP_SOC = "Security Operations Center Analyst / IT Security, The University of Tulsa (May 2025 - Aug 2025, full-time SOC internship). Deployed a full logging and detection stack in the operational SOC; it was adopted as the SOC's operational standard. Wrote Python automation for multi-source log ingestion and configured Cribl Stream pipelines; built custom Elastic Stack dashboards for lateral movement and credential dumping detection; validated detection rules against MITRE ATT&CK and MITRE D3FEND; presented quantified findings to the CISO and SOC leadership; authored installation guides, field dictionaries, and operational runbooks.";
+	var EXP_SOC = "Security Operations Center Analyst / IT Security, The University of Tulsa (May 2025 - Aug 2025, full-time SOC internship). Deployed and configured a full logging and detection stack in the operational SOC. Wrote Python automation for multi-source log ingestion and configured Cribl Stream pipelines; built custom Elastic Stack dashboards for lateral movement and credential dumping detection; validated detection rules against MITRE ATT&CK and MITRE D3FEND; presented quantified findings to the CISO and SOC leadership; authored installation guides, field dictionaries, and operational runbooks.";
 	var EXP_EXTERN = 'SOC Research Externship (Part-time), The University of Tulsa (Aug 2025 - Present). Investigate security events in a live university SOC and evaluate how well AI-augmented detection workflows support alert triage; track US-CERT and vendor advisories for situational awareness. Apply doctoral research on CISO-analyst strategic alignment in a live SOC environment.';
 	var EXP_GRA = 'Graduate Research Assistant and TU Cyber Fellow, The University of Tulsa (Aug 2023 - Present). Doctoral research on SOC goal incongruency, designing quantitative metrics that separate risk mitigated from activity volume. Dissertation adviser: Tyler Moore. Built SOC-Job-Task-Analyzer (greater than 85 percent cross-model agreement across 49 job descriptions). Published two peer-reviewed papers with Andrew Morin (Idaho National Labs) at Pre-ICIS/WISP 2025 and WOSOC/NDSS Symposium 2025, and one with Tyler Moore at HICSS-60 (2027); presented research at TU Research Day 2026.';
 	var EXP_HIT = 'Acting Department Chairperson and Lecturer, Harare Institute of Technology, Department of Computer Science (2012 - 2023), progressing from Teaching Assistant through Chairperson. Developed and delivered course materials for 18 subjects, including AI and Expert Systems, Neural Networks and Pattern Matching, Smartcard Cryptosystems, and Mobile Computing and Wireless Networks; supervised 2 MTech and 15 BTech research projects. As chair managing 10 faculty, launched 3 new degree programs (1 BTech, 2 MTech), digitized approximately 70 percent of departmental SOPs, and established an Industry Advisory Board of 8 experts.';
@@ -70,7 +70,7 @@
 			keys: [['who', 2], ['about', 1], ['background', 2], ['summary', 2], ['overview', 2], ['introduce', 2], ['profile', 2], ['candidate', 1]],
 			examples: ['who is wellington', 'tell me about wellington', 'give me a quick summary of his background', 'introduce him'],
 			say: [
-				'Wellington Gwavava is a SOC analyst and detection engineer completing a PhD in Cyber Studies at The University of Tulsa (expected May 2027). He deployed a full logging and detection stack in a live university SOC, adopted as its operational standard, and he builds agentic AI systems for security work. His working pattern: build the system, observe what it actually does, optimize for desired outcomes.',
+				'Wellington Gwavava is a SOC analyst and detection engineer completing a PhD in Cyber Studies at The University of Tulsa (expected May 2027). He deployed a full logging and detection stack in a live university SOC, and he builds agentic AI systems for security work. His working pattern: build the system, observe what it actually does, optimize for desired outcomes.',
 				'In short: SOC operations, detection engineering and AI security research. He has hands-on SOC experience at The University of Tulsa, three peer-reviewed papers on SOC goals and metrics, and a habit of building tools, from a multi-model LLM research pipeline to a multi-agent app shipped in 24 hours at Hacklahoma 2026. Before Tulsa he spent 2012 - 2023 at Harare Institute of Technology, ending as Acting Department Chairperson.',
 				'His headline is SOC Analyst | Detection Engineer | AI Security Researcher | PhD Candidate, Cyber Studies. The through-line is measurement: he builds a system, observes what it actually does, and optimizes for the outcome the organization wants, whether that is a SIEM deployment, a research metric or an AI agent.'
 			],
@@ -110,7 +110,7 @@
 			examples: ['what is his experience', 'walk me through his career', 'what jobs has he had', 'what is his work history'],
 			say: [
 				'Four roles stand out on his resume:\n- SOC Research Externship, The University of Tulsa (Aug 2025 - Present)\n- Security Operations Center Analyst / IT Security, The University of Tulsa (May 2025 - Aug 2025)\n- Graduate Research Assistant and TU Cyber Fellow, The University of Tulsa (Aug 2023 - Present)\n- Acting Department Chairperson and Lecturer, Harare Institute of Technology (2012 - 2023)',
-				'He is currently a SOC Research Extern and a Graduate Research Assistant and TU Cyber Fellow at The University of Tulsa. In summer 2025 he worked full time as a SOC Analyst there and deployed a full logging and detection stack that the SOC adopted as its operational standard. Before that, 2012 - 2023, he was at Harare Institute of Technology, rising from Teaching Assistant to Acting Department Chairperson.'
+				'He is currently a SOC Research Extern and a Graduate Research Assistant and TU Cyber Fellow at The University of Tulsa. In summer 2025 he worked full time as a SOC Analyst there and deployed a full logging and detection stack in the operational SOC. Before that, 2012 - 2023, he was at Harare Institute of Technology, rising from Teaching Assistant to Acting Department Chairperson.'
 			],
 			more: [EXP_EXTERN, EXP_SOC, EXP_GRA, EXP_HIT].join('\n\n'),
 			next: ['What did he do as a SOC analyst?', 'What did he do at Harare Institute of Technology?', 'How many years of experience does he have?'],
@@ -121,7 +121,7 @@
 			examples: ['what did he do as a soc analyst', 'tell me about his soc work', 'what has he deployed', 'tell me about the soc logging deployment', 'what is his background in security operations'],
 			say: [
 				EXP_SOC,
-				"His biggest operational result: as a full-time SOC Analyst at The University of Tulsa (May 2025 - Aug 2025) he deployed a full logging and detection stack, and the SOC adopted it as its operational standard. That meant Python automation for multi-source log ingestion, Cribl Stream pipelines for routing, enrichment and normalization across Windows and Linux endpoints, and Elastic Stack dashboards for lateral movement and credential dumping detection fed by Wazuh and Elastic Agent telemetry. He validated the detection rules against MITRE ATT&CK and MITRE D3FEND and presented quantified findings to the CISO and SOC leadership."
+				"His biggest operational result: as a full-time SOC Analyst at The University of Tulsa (May 2025 - Aug 2025) he deployed and configured a full logging and detection stack in the operational SOC. That meant Python automation for multi-source log ingestion, Cribl Stream pipelines for routing, enrichment and normalization across Windows and Linux endpoints, and Elastic Stack dashboards for lateral movement and credential dumping detection fed by Wazuh and Elastic Agent telemetry. He validated the detection rules against MITRE ATT&CK and MITRE D3FEND and presented quantified findings to the CISO and SOC leadership."
 			],
 			next: ['What SIEM tools has he used?', 'What is the SOC Research Externship?', 'Why is he a fit for detection engineering?'],
 			refs: ['experience:Security Operations Center Analyst'] },
@@ -426,7 +426,7 @@
 			examples: ['is he a fast learner', 'how does he handle pressure', 'is he a problem solver', 'is he adaptable'],
 			say: [
 				'Two examples from the resume: he shipped Sensei, a multi-agent app, in 24 hours at Hacklahoma 2026, and in 2026 he completed the Google AI Professional Certificate, AI for App Deployment (Google) and NVIDIA DLI Building LLM Applications With Prompt Engineering. He also moved from leading an academic department in Zimbabwe to hands-on SOC work in the US.',
-				'He learns by building: a SIEM stack the SOC adopted as its standard during a single summer internship, a 24-hour hackathon app with a 4-person team, and new AI tooling put straight to use, such as MCP and the Claude API in Sensei (Feb 2026) and LangChain from NVIDIA DLI training (Sep 2026).'
+				'He learns by building: a SIEM stack deployed during a single summer internship, a 24-hour hackathon app with a 4-person team, and new AI tooling put straight to use, such as MCP and the Claude API in Sensei (Feb 2026) and LangChain from NVIDIA DLI training (Sep 2026).'
 			],
 			next: ['What AI skills does he have?', 'What has he deployed?'],
 			refs: ['projects:Sensei', 'certifications:Google AI Professional Certificate', 'certifications:AI for App Deployment', 'certifications:Building LLM Applications'] },
@@ -473,7 +473,7 @@
 			examples: ['why should we hire wellington', 'why is he a good fit', 'what makes him stand out', 'what are his strengths'],
 			say: [
 				'Here is what the resume shows:\n\n' + WHY_POINTS.join('\n\n'),
-				'Three things, all from the resume: he deploys real SOC infrastructure (a full logging and detection stack, adopted as the SOC\'s operational standard), he builds agentic AI for security work (SOC-Job-Task-Analyzer, Sensei), and he researches why SOCs miss their goals, with three peer-reviewed papers on it.'
+				'Three things, all from the resume: he deploys real SOC infrastructure (a full logging and detection stack in a live university SOC), he builds agentic AI for security work (SOC-Job-Task-Analyzer, Sensei), and he researches why SOCs miss their goals, with three peer-reviewed papers on it.'
 			],
 			next: ['Why is he a fit for detection engineering?', 'Has he led a team?', 'What AI projects has he built?'],
 			refs: ['experience:Security Operations Center Analyst', 'publications', 'projects:SOC-Job-Task-Analyzer', 'projects:Sensei'] },

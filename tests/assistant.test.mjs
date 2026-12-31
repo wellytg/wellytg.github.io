@@ -32,7 +32,7 @@ const ask = (q, s = fresh()) => assistant.answer(q, s);
 const supported = [
 	{ q: 'Has Wellington led a team?', topic: 'leadership', expect: ['Acting Department Chairperson', '10 faculty', '3 new degree programs'] },
 	{ q: 'Leadership experience', topic: 'leadership', expect: ['two years (Jul 2021 - Jul 2023)', '10 faculty', 'Industry Advisory Board of 8 experts', 'Secretary, ISC2 Tulsa Metro Chapter'] },
-	{ q: 'Why is Wellington a fit for a detection engineering role?', topic: 'why', expect: ['full logging and detection stack', 'adopted as its operational standard', 'MITRE ATT&CK', 'MITRE D3FEND', 'lateral movement and credential dumping'] },
+	{ q: 'Why is Wellington a fit for a detection engineering role?', topic: 'why', expect: ['full logging and detection stack', 'MITRE ATT&CK', 'MITRE D3FEND', 'lateral movement and credential dumping'] },
 	{ q: "What are Wellington's skills in detection engineering?", topic: 'detection', expect: ['Detection engineering and alerting workflows', 'threat hunting', 'MITRE D3FEND', 'Wazuh'] },
 	{ q: 'What did Wellington do at Harare Institute of Technology?', topic: 'hit', expect: ['Harare Institute of Technology', '18 subjects', '10 faculty', '2 MTech and 15 BTech'] },
 	// Replit 2026-10-30 over-refusals (07 Step 2b) and the Handshake check prompt
@@ -45,7 +45,7 @@ const supported = [
 	{ q: 'What are his skills in detecion engineering?', topic: 'detection', expect: ['MITRE D3FEND'] },
 	{ q: 'expereince with wazuh', topic: 'siem', expect: ['Wazuh'] },
 	{ q: 'what has he deployd', topic: 'soc-role', expect: ['logging and detection'] },
-	{ q: 'Tell me about his SOC work', topic: 'soc-role', expect: ["SOC's operational standard"] },
+	{ q: 'Tell me about his SOC work', topic: 'soc-role', expect: ['full logging and detection stack in the operational SOC'] },
 	{ q: 'What tools has he used for threat hunting?', topic: 'hunting', expect: ['Threat hunting', 'Wazuh'] },
 	{ q: 'Can he code in python?', topic: 'programming', expect: ['Python'] },
 	{ q: 'What programming languages does he know?', topic: 'programming', expect: ['Python', 'TypeScript'] },
@@ -308,6 +308,7 @@ check('site HTML uses the final hackathon wording only', () => {
 	const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 	assert.ok(html.includes('developed Shadowfenced, a local AI egress guard'), 'final line missing from index.html');
 	assert.ok(!/built Shadowfenced|covert.?egress|tripwire/i.test(html), 'old wording in index.html');
+	assert.ok(!/operational standard|adopted (?:it )?as/i.test(html + allFactText.join(' ')), 'adoption claim in index.html or the assistant');
 	assert.ok(!/designed and directed/i.test(html + allFactText.join(' ')), 'old verb in index.html or the assistant');
 	assert.ok(html.includes('developed ReliefGuard, a disaster relief aid map'), 'ReliefGuard line missing from index.html');
 	assert.ok(html.includes(CONTEXT_FORGE_LINE), 'Context Forge line missing from index.html');
